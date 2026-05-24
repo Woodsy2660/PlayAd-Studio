@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Analytics Dashboard - PlayAd Studio</title>
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#191c1f",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#b9c6eb",
+                        "surface-bright": "#f7f9fd",
+                        "on-primary-container": "#828eb1",
+                        "inverse-surface": "#2d3134",
+                        "secondary-container": "#a3eefd",
+                        "primary": "#04122e",
+                        "surface-container-low": "#f2f4f8",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#281800",
+                        "outline-variant": "#c5c6ce",
+                        "inverse-primary": "#b9c6eb",
+                        "outline": "#75777e",
+                        "tertiary": "#1e1100",
+                        "primary-container": "#1a2744",
+                        "secondary-fixed-dim": "#87d2e0",
+                        "on-secondary-fixed": "#001f24",
+                        "on-tertiary-fixed-variant": "#614000",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed-variant": "#004e59",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e0e2e6",
+                        "on-tertiary-container": "#be840f",
+                        "secondary": "#096875",
+                        "tertiary-fixed": "#ffddaf",
+                        "inverse-on-surface": "#eff1f5",
+                        "primary-fixed": "#d9e2ff",
+                        "tertiary-fixed-dim": "#fdba49",
+                        "on-surface": "#191c1f",
+                        "secondary-fixed": "#a3eefd",
+                        "on-primary-fixed-variant": "#3a4665",
+                        "error-container": "#ffdad6",
+                        "background": "#f7f9fd",
+                        "on-secondary-container": "#176e7b",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#0d1b37",
+                        "surface-variant": "#e0e2e6",
+                        "surface-dim": "#d8dade",
+                        "surface-tint": "#515e7e",
+                        "surface-container-high": "#e6e8ec",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#382400",
+                        "surface-container": "#eceef2",
+                        "surface": "#f7f9fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"],
+                        "mono": ["JetBrains Mono"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .editorial-shadow {
+            box-shadow: 0 10px 30px -10px rgba(4, 18, 46, 0.1);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface min-h-screen pb-24">
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-[#04122e]/80 backdrop-blur-md shadow-sm dark:shadow-none h-16 flex justify-between items-center px-6">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary dark:text-[#fdba49]"
+                style="font-size: 28px;">play_circle</span>
+            <span class="text-xl font-black text-primary dark:text-white tracking-tighter">PlayAd Studio</span>
+        </div>
+        <div
+            class="h-10 w-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+            <img alt="User Profile" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdnyyHOEJo_V6rPfUYzBAFH17g_nBwLqlnv2ipKx3KKEH26CsbUsuqZtGLdkx8Yj6WTetB6qir_wYeWec74SlvQH8G4Z4v-QE5pol6R43xvOO2LNKycs6nC0PRBGbhC9TzH_yppIaaSnDfHzjmH7Vezu3riFPeQ0Y6MhHfxx061_EZyOlkD0Uztg4F6KxwJKV7T3iQUh_uacDjWt8mx2mcJb3Kk_TelL_7dIo95312vpNZKp4zrxPSiUCY1gvpPA7DvNysbbrREtE" />
+        </div>
+    </header>
+    <main class="pt-20 px-6 max-w-4xl mx-auto space-y-8">
+        <!-- Dashboard Header -->
+        <section class="mt-4">
+            <div class="flex items-end gap-2 mb-1">
+                <span class="text-xs font-bold uppercase tracking-widest text-secondary">OVERVIEW</span>
+            </div>
+            <h1 class="text-4xl font-extrabold text-primary tracking-tighter">Analytics Dashboard</h1>
+        </section>
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <!-- Total Plays -->
+            <div class="bg-surface-container-lowest p-6 rounded-2xl editorial-shadow border-l-4 border-secondary">
+                <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Total Plays</p>
+                <p class="text-3xl font-mono font-bold text-primary tracking-tighter">42,891</p>
+                <div class="flex items-center gap-1 mt-2 text-secondary font-bold text-xs">
+                    <span class="material-symbols-outlined text-sm">trending_up</span>
+                    <span>12.4%</span>
+                </div>
+            </div>
+            <!-- Completion Rate -->
+            <div class="bg-surface-container-lowest p-6 rounded-2xl editorial-shadow">
+                <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Completion</p>
+                <p class="text-3xl font-mono font-bold text-primary tracking-tighter">68.2%</p>
+                <div class="flex items-center gap-1 mt-2 text-secondary font-bold text-xs">
+                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                    <span>Stable</span>
+                </div>
+            </div>
+            <!-- Conversion Rate -->
+            <div class="bg-surface-container-lowest p-6 rounded-2xl editorial-shadow col-span-2 md:col-span-1">
+                <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Conversion</p>
+                <p class="text-3xl font-mono font-bold text-primary tracking-tighter">4.12%</p>
+                <div class="flex items-center gap-1 mt-2 text-error font-bold text-xs">
+                    <span class="material-symbols-outlined text-sm">trending_down</span>
+                    <span>0.8%</span>
+                </div>
+            </div>
+        </div>
+        <!-- Engagement Trends Chart -->
+        <section class="bg-surface-container-lowest p-6 rounded-3xl editorial-shadow">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-lg font-bold text-primary tracking-tight">Engagement Trends</h2>
+                <div class="flex gap-2">
+                    <button class="bg-surface px-3 py-1 text-xs font-bold rounded-full text-secondary">WEEKLY</button>
+                    <button class="px-3 py-1 text-xs font-bold rounded-full text-on-surface-variant">MONTHLY</button>
+                </div>
+            </div>
+            <div class="flex items-end justify-between h-48 gap-3">
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-container/40 rounded-t-lg relative group h-[40%]">
+                        <div class="absolute inset-0 bg-secondary rounded-t-lg transition-all" style="height: 60%">
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-mono text-on-surface-variant">MON</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-container/40 rounded-t-lg relative group h-[65%]">
+                        <div class="absolute inset-0 bg-secondary rounded-t-lg transition-all" style="height: 45%">
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-mono text-on-surface-variant">TUE</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-container/40 rounded-t-lg relative group h-[90%]">
+                        <div class="absolute inset-0 bg-secondary rounded-t-lg transition-all" style="height: 80%">
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-mono text-on-surface-variant">WED</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-container/40 rounded-t-lg relative group h-[75%]">
+                        <div class="absolute inset-0 bg-secondary rounded-t-lg transition-all" style="height: 95%">
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-mono text-on-surface-variant">THU</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-container/40 rounded-t-lg relative group h-[50%]">
+                        <div class="absolute inset-0 bg-secondary rounded-t-lg transition-all" style="height: 70%">
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-mono text-on-surface-variant">FRI</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-container/40 rounded-t-lg relative group h-[30%]">
+                        <div class="absolute inset-0 bg-secondary rounded-t-lg transition-all" style="height: 40%">
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-mono text-on-surface-variant">SAT</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-container/40 rounded-t-lg relative group h-[45%]">
+                        <div class="absolute inset-0 bg-secondary rounded-t-lg transition-all" style="height: 55%">
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-mono text-on-surface-variant">SUN</span>
+                </div>
+            </div>
+        </section>
+        <!-- Active Creative Preview -->
+        <section class="space-y-4">
+            <h2 class="text-lg font-bold text-primary tracking-tight">Active Creative</h2>
+            <div class="relative overflow-hidden bg-surface-container-lowest rounded-3xl editorial-shadow group">
+                <div class="aspect-video relative bg-slate-900 overflow-hidden">
+                    <img alt="Creative Preview"
+                        class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
+                        data-alt="A cinematic 3D digital scene of a futuristic game environment with glowing neon orange accents and smooth glass materials. The lighting is soft and moody, reflecting a high-end editorial studio aesthetic with rich navy blue shadows and bright amber highlights. The atmosphere is sophisticated and technologically advanced, echoing the PlayAd Studio visual identity."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiFKKhVIOtqnz_7ylV5shhkV6u8OvSlV0zfX_UDzM0MnUSnPU22Gr9dTx4wp65g70NM2kSbX8vflcKO5JGYa6vcJrbuUwiRnrdIPdvspIYwNK3Wt68JtEZYMTWg_1a-qxkgdJ8CXTFg0Sm7i3YMkcYreVYRgK9kWv8fqGHtSB3_Y_tIinIl7YBFJuaNJKIdrj60U0YON-rRiedZKJF9K36VTT-HegOyi6bx77JoTC8YN3zI2fuTKRCntLNBvUlBTTS1PAr6wSOQGY" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+                    <div
+                        class="absolute top-4 right-4 bg-tertiary-fixed-dim text-primary text-[10px] font-black px-2 py-1 rounded tracking-tighter">
+                        LIVE NOW</div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <p class="text-white font-bold text-xl mb-1 tracking-tight">Neon Runner Evolution</p>
+                        <p class="text-white/60 text-xs font-mono">Last Update: 2h ago</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-surface-container-lowest flex justify-between items-center">
+                    <div class="space-y-1">
+                        <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">PERFORMANCE
+                            STATUS</p>
+                        <p class="text-secondary font-bold">Optimized for Conversion</p>
+                    </div>
+                    <button
+                        class="bg-tertiary-fixed-dim text-primary px-6 py-3 rounded-xl font-bold text-sm editorial-shadow active:scale-95 transition-transform">
+                        Optimize Creative
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- Bottom Spacing -->
+        <div class="h-8"></div>
+    </main>
+    <!-- BottomNavBar -->
+    <nav
+        class="fixed bottom-0 left-0 right-0 h-20 bg-surface-container-lowest/90 backdrop-blur-xl border-t border-transparent flex justify-around items-center px-4 z-50">
+        <a class="flex flex-col items-center gap-1 text-secondary" href="#">
+            <span class="material-symbols-outlined fill-icon">insights</span>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Analytics</span>
+            <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors"
+            href="#">
+            <span class="material-symbols-outlined">dashboard_customize</span>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Studio</span>
+            <div class="w-1.5 h-1.5 rounded-full bg-transparent"></div>
+        </a>
+        <div class="relative -top-6">
+            <button
+                class="bg-primary text-white w-14 h-14 rounded-2xl shadow-xl flex items-center justify-center active:scale-90 transition-transform">
+                <span class="material-symbols-outlined text-3xl">add</span>
+            </button>
+        </div>
+        <a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors"
+            href="#">
+            <span class="material-symbols-outlined">perm_media</span>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Assets</span>
+            <div class="w-1.5 h-1.5 rounded-full bg-transparent"></div>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors"
+            href="#">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Config</span>
+            <div class="w-1.5 h-1.5 rounded-full bg-transparent"></div>
+        </a>
+    </nav>
+    <!-- Footer -->
+    <footer class="w-full py-12 bg-surface-container text-on-surface flex flex-col items-center gap-4 mt-20 mb-20">
+        <p class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest opacity-60">© 2024 PlayAd Studio.
+            Engineered for Performance.</p>
+        <div class="flex gap-6">
+            <a class="text-xs font-bold text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy
+                Policy</a>
+            <a class="text-xs font-bold text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms
+                of Service</a>
+            <a class="text-xs font-bold text-on-surface-variant hover:text-secondary transition-colors" href="#">Help
+                Center</a>
+        </div>
+    </footer>
+</body>
+
+</html>

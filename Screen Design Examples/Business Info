@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PlayAd Studio - Campaign Goals</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#191c1f",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#b9c6eb",
+                        "surface-bright": "#f7f9fd",
+                        "on-primary-container": "#828eb1",
+                        "inverse-surface": "#2d3134",
+                        "secondary-container": "#a3eefd",
+                        "primary": "#04122e",
+                        "surface-container-low": "#f2f4f8",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#281800",
+                        "outline-variant": "#c5c6ce",
+                        "inverse-primary": "#b9c6eb",
+                        "outline": "#75777e",
+                        "tertiary": "#1e1100",
+                        "primary-container": "#1a2744",
+                        "secondary-fixed-dim": "#87d2e0",
+                        "on-secondary-fixed": "#001f24",
+                        "on-tertiary-fixed-variant": "#614000",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed-variant": "#004e59",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e0e2e6",
+                        "on-tertiary-container": "#be840f",
+                        "secondary": "#096875",
+                        "tertiary-fixed": "#ffddaf",
+                        "inverse-on-surface": "#eff1f5",
+                        "primary-fixed": "#d9e2ff",
+                        "tertiary-fixed-dim": "#fdba49",
+                        "on-surface": "#191c1f",
+                        "secondary-fixed": "#a3eefd",
+                        "on-primary-fixed-variant": "#3a4665",
+                        "error-container": "#ffdad6",
+                        "background": "#f7f9fd",
+                        "on-secondary-container": "#176e7b",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#0d1b37",
+                        "surface-variant": "#e0e2e6",
+                        "surface-dim": "#d8dade",
+                        "surface-tint": "#515e7e",
+                        "surface-container-high": "#e6e8ec",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#382400",
+                        "surface-container": "#eceef2",
+                        "surface": "#f7f9fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .active-goal-card {
+            box-shadow: 0 0 0 2px #fdba49;
+            background-color: #ffffff;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background font-body text-on-surface antialiased overflow-x-hidden">
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-[#04122e]/80 backdrop-blur-md shadow-sm dark:shadow-none transition-transform active:scale-95 duration-300">
+        <div class="flex justify-between items-center px-8 h-16 w-full max-w-full">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[#04122e] dark:text-[#fdba49] text-2xl"
+                    data-icon="play_circle">play_circle</span>
+                <h1 class="text-xl font-black text-[#04122e] dark:text-white tracking-tighter font-headline">PlayAd
+                    Studio</h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <nav class="hidden md:flex gap-8">
+                    <a class="font-['Plus_Jakarta_Sans'] tracking-tight font-bold text-lg text-[#45464d] dark:text-slate-400 hover:text-[#096875] transition-colors duration-300"
+                        href="#">Templates</a>
+                    <a class="font-['Plus_Jakarta_Sans'] tracking-tight font-bold text-lg text-[#45464d] dark:text-slate-400 hover:text-[#096875] transition-colors duration-300"
+                        href="#">Assets</a>
+                    <a class="font-['Plus_Jakarta_Sans'] tracking-tight font-bold text-lg text-[#45464d] dark:text-slate-400 hover:text-[#096875] transition-colors duration-300"
+                        href="#">Analytics</a>
+                </nav>
+                <div
+                    class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border-2 border-surface-container">
+                    <img alt="User Profile" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuATBOkkavXujh7HqbhVLFamNt5DLM9mmZe0zIGlW5HYC0y26PJrznJCMYNolgPIC_Q5d3sO2VG1giFiJgu8uByEY7SIADTlGaN4VmayAFTW6Lmabm15CZLRDtG188zAb0fTDlYklyLvp4kZhoNo6knO1FpMveBmiJhujC0FZb-b9QYhs6ILrG742lywrqNQEOK9Q1k0NgF-wFh6CzXYB6a_4jh2Gy9_saU-9NTe_9H6pKtmfMRKwfHMegEWFXqbIOe0GrLQw56tC7I" />
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="pt-24 pb-32 px-4 md:px-8 max-w-5xl mx-auto min-h-screen">
+        <!-- Step Indicator -->
+        <div class="mb-12 flex flex-col gap-2">
+            <span class="font-mono text-secondary text-sm uppercase tracking-widest font-bold">Step 03 of 04</span>
+            <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary leading-tight">What are your
+                campaign goals?</h2>
+            <p class="text-on-surface-variant max-w-xl mt-2">Select the primary outcome you want to achieve with this
+                playable campaign. We'll optimize your ad interactions based on this choice.</p>
+        </div>
+        <!-- Bento Grid Selection -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Brand Awareness Card (Active) -->
+            <div
+                class="group relative bg-surface-container-lowest p-8 rounded-xl flex flex-col gap-6 active-goal-card transition-all duration-300 hover:translate-y-[-4px]">
+                <div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary text-3xl" data-icon="campaign"
+                        style="font-variation-settings: 'FILL' 1;">campaign</span>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-primary mb-2 leading-tight">Brand Awareness</h3>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">Reach the largest possible audience and
+                        build recognition for your brand identity.</p>
+                </div>
+                <div class="absolute top-4 right-4">
+                    <span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="check_circle"
+                        style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+                <!-- Subtle Amber Light Source Simulation -->
+                <div
+                    class="absolute inset-0 bg-gradient-to-tr from-tertiary-fixed-dim/5 to-transparent rounded-xl pointer-events-none">
+                </div>
+            </div>
+            <!-- Lead Generation Card -->
+            <div
+                class="group relative bg-surface-container-lowest p-8 rounded-xl flex flex-col gap-6 transition-all duration-300 hover:translate-y-[-4px] hover:bg-surface-bright">
+                <div
+                    class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center transition-colors group-hover:bg-secondary-container">
+                    <span class="material-symbols-outlined text-primary text-3xl"
+                        data-icon="person_add">person_add</span>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-primary mb-2 leading-tight">Lead Generation</h3>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">Collect high-intent user information
+                        directly through interactive lead forms.</p>
+                </div>
+                <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-outline-variant"
+                        data-icon="radio_button_unchecked">radio_button_unchecked</span>
+                </div>
+            </div>
+            <!-- App Installs Card -->
+            <div
+                class="group relative bg-surface-container-lowest p-8 rounded-xl flex flex-col gap-6 transition-all duration-300 hover:translate-y-[-4px] hover:bg-surface-bright">
+                <div
+                    class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center transition-colors group-hover:bg-secondary-container">
+                    <span class="material-symbols-outlined text-primary text-3xl"
+                        data-icon="install_mobile">install_mobile</span>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-primary mb-2 leading-tight">App Installs</h3>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">Drive direct traffic to the App Store or
+                        Play Store to increase your user base.</p>
+                </div>
+                <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-outline-variant"
+                        data-icon="radio_button_unchecked">radio_button_unchecked</span>
+                </div>
+            </div>
+            <!-- Direct Conversions Card -->
+            <div
+                class="group relative bg-surface-container-lowest p-8 rounded-xl flex flex-col gap-6 transition-all duration-300 hover:translate-y-[-4px] hover:bg-surface-bright">
+                <div
+                    class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center transition-colors group-hover:bg-secondary-container">
+                    <span class="material-symbols-outlined text-primary text-3xl"
+                        data-icon="shopping_cart">shopping_cart</span>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-primary mb-2 leading-tight">Direct Conversions</h3>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">Encourage immediate purchases or specific
+                        in-game actions from users.</p>
+                </div>
+                <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-outline-variant"
+                        data-icon="radio_button_unchecked">radio_button_unchecked</span>
+                </div>
+            </div>
+        </div>
+        <!-- Metric Insights Section -->
+        <section class="mt-20">
+            <div class="flex items-end justify-between mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-secondary mb-2 block">Projected
+                        Impact</span>
+                    <h3 class="text-2xl font-bold text-primary">Performance Forecast</h3>
+                </div>
+                <div class="hidden md:block">
+                    <button class="text-secondary font-bold text-sm flex items-center gap-2 hover:underline">
+                        View Historical Benchmarks <span class="material-symbols-outlined text-sm"
+                            data-icon="arrow_forward">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Metric Card 1 -->
+                <div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-secondary">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-on-surface-variant text-sm font-medium">Est. Reach Increase</span>
+                        <div class="px-2 py-1 bg-secondary-container rounded-full flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px] text-on-secondary-container"
+                                data-icon="trending_up">trending_up</span>
+                            <span class="text-[10px] font-bold text-on-secondary-container">+24%</span>
+                        </div>
+                    </div>
+                    <div class="font-mono text-3xl font-bold text-primary tracking-tighter">45.2K</div>
+                    <div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                        <div class="h-full bg-secondary w-3/4"></div>
+                    </div>
+                </div>
+                <!-- Metric Card 2 -->
+                <div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-tertiary-fixed-dim">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-on-surface-variant text-sm font-medium">Target CTR</span>
+                        <div class="px-2 py-1 bg-tertiary-fixed rounded-full flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px] text-on-tertiary-fixed"
+                                data-icon="target">target</span>
+                            <span class="text-[10px] font-bold text-on-tertiary-fixed">OPTIMAL</span>
+                        </div>
+                    </div>
+                    <div class="font-mono text-3xl font-bold text-primary tracking-tighter">4.82%</div>
+                    <div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                        <div class="h-full bg-tertiary-fixed-dim w-1/2"></div>
+                    </div>
+                </div>
+                <!-- Metric Card 3 -->
+                <div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-primary">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-on-surface-variant text-sm font-medium">Cost Efficiency</span>
+                        <div class="px-2 py-1 bg-surface-container-highest rounded-full flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px] text-primary"
+                                data-icon="savings">savings</span>
+                            <span class="text-[10px] font-bold text-primary">-12% CPA</span>
+                        </div>
+                    </div>
+                    <div class="font-mono text-3xl font-bold text-primary tracking-tighter">$1.15</div>
+                    <div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                        <div class="h-full bg-primary w-2/3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Preview Section with Glassmorphism -->
+        <section class="mt-20 relative rounded-2xl overflow-hidden min-h-[400px] flex items-center justify-center p-8">
+            <img alt="Studio Background" class="absolute inset-0 w-full h-full object-cover"
+                data-alt="A sophisticated digital rendering of a creative studio space with floating interactive ad elements in a warm sunset orange and deep navy theme. Soft volumetric lighting highlights glass-like geometric shapes representing different playable ad assets. The atmosphere is professional, clean, and futuristic, embodying a high-end SaaS platform for creative designers."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLUbAhLeOEkPMjfM3gwgLC3n7Plcb6YvptXNlS0jzblsVHc_zo6st5hEPyNTyUCdxUH0LVIYHzEHTxR93MfqiCq_5gcAADdUIh6AuWmmKAK2CManL9HSvxdI1VsMcPEJQ9UXd2i10Ar0MSiV9s9rp0oTLuT_dwqT6QA95yynSdsJJFG8__jS-0RQojBD2nAVzbGJtTXx12NEHvlDaFX-h_PgwfGFpphCR3TalwZFmd6o44tR4sr4sjoA--5FTraBPztCZ4DBmbclk" />
+            <div
+                class="relative z-10 bg-white/20 backdrop-blur-xl border border-white/30 p-12 rounded-2xl max-w-2xl text-center shadow-2xl">
+                <span class="material-symbols-outlined text-[#fdba49] text-6xl mb-6" data-icon="auto_awesome"
+                    style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                <h3 class="text-3xl font-extrabold text-white mb-4">Ready to launch?</h3>
+                <p class="text-white/80 mb-8 text-lg">Your brand awareness campaign is now optimized. We've
+                    automatically selected the 'Cinematic Glow' template to match your goals.</p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <button
+                        class="bg-tertiary-fixed-dim text-primary font-bold px-10 py-4 rounded-lg flex items-center justify-center gap-2 transition-transform hover:scale-105 active:scale-95 shadow-lg">
+                        Finish Setup <span class="material-symbols-outlined"
+                            data-icon="arrow_forward">arrow_forward</span>
+                    </button>
+                    <button
+                        class="bg-white/10 text-white font-bold px-8 py-4 rounded-lg border border-white/20 hover:bg-white/20 transition-all">
+                        Back to Creative
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-[#f7f9fd] dark:bg-[#04122e] w-full py-12 mt-auto border-t border-surface-container-highest/50">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col items-center gap-8">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary dark:text-[#fdba49]"
+                    data-icon="play_circle">play_circle</span>
+                <span class="font-bold text-[#04122e] dark:text-white text-lg tracking-tighter">PlayAd Studio</span>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-8">
+                <a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#45464d] dark:text-slate-400 hover:text-[#096875] transition-colors duration-300"
+                    href="#">Privacy Policy</a>
+                <a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#45464d] dark:text-slate-400 hover:text-[#096875] transition-colors duration-300"
+                    href="#">Terms of Service</a>
+                <a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#45464d] dark:text-slate-400 hover:text-[#096875] transition-colors duration-300"
+                    href="#">Help Center</a>
+            </nav>
+            <p class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#75777e] opacity-80">© 2024
+                PlayAd Studio. Engineered for Performance.</p>
+        </div>
+    </footer>
+    <!-- Bottom Nav for Mobile -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/90 backdrop-blur-md border-t border-surface-container flex items-center justify-around px-4 z-50">
+        <button class="flex flex-col items-center text-secondary">
+            <span class="material-symbols-outlined" data-icon="dashboard_customize"
+                style="font-variation-settings: 'FILL' 1;">dashboard_customize</span>
+            <span class="text-[10px] font-bold mt-1">Editor</span>
+        </button>
+        <button class="flex flex-col items-center text-outline">
+            <span class="material-symbols-outlined" data-icon="perm_media">perm_media</span>
+            <span class="text-[10px] font-medium mt-1">Assets</span>
+        </button>
+        <button class="flex flex-col items-center text-outline">
+            <span class="material-symbols-outlined" data-icon="insights">insights</span>
+            <span class="text-[10px] font-medium mt-1">Metrics</span>
+        </button>
+        <button class="flex flex-col items-center text-outline">
+            <span class="material-symbols-outlined" data-icon="settings">settings</span>
+            <span class="text-[10px] font-medium mt-1">Settings</span>
+        </button>
+    </nav>
+</body>
+
+</html>

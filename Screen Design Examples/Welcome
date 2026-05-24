@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#191c1f",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#b9c6eb",
+                        "surface-bright": "#f7f9fd",
+                        "on-primary-container": "#828eb1",
+                        "inverse-surface": "#2d3134",
+                        "secondary-container": "#a3eefd",
+                        "primary": "#04122e",
+                        "surface-container-low": "#f2f4f8",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#281800",
+                        "outline-variant": "#c5c6ce",
+                        "inverse-primary": "#b9c6eb",
+                        "outline": "#75777e",
+                        "tertiary": "#1e1100",
+                        "primary-container": "#1a2744",
+                        "secondary-fixed-dim": "#87d2e0",
+                        "on-secondary-fixed": "#001f24",
+                        "on-tertiary-fixed-variant": "#614000",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed-variant": "#004e59",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e0e2e6",
+                        "on-tertiary-container": "#be840f",
+                        "secondary": "#096875",
+                        "tertiary-fixed": "#ffddaf",
+                        "inverse-on-surface": "#eff1f5",
+                        "primary-fixed": "#d9e2ff",
+                        "tertiary-fixed-dim": "#fdba49",
+                        "on-surface": "#191c1f",
+                        "secondary-fixed": "#a3eefd",
+                        "on-primary-fixed-variant": "#3a4665",
+                        "error-container": "#ffdad6",
+                        "background": "#f7f9fd",
+                        "on-secondary-container": "#176e7b",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#0d1b37",
+                        "surface-variant": "#e0e2e6",
+                        "surface-dim": "#d8dade",
+                        "surface-tint": "#515e7e",
+                        "surface-container-high": "#e6e8ec",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#382400",
+                        "surface-container": "#eceef2",
+                        "surface": "#f7f9fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center overflow-x-hidden">
+    <!-- Mobile Welcome Screen Container -->
+    <main
+        class="relative w-full max-w-[430px] min-h-screen bg-surface-bright flex flex-col items-center px-6 py-12 overflow-hidden">
+        <!-- Decorative Background Accent -->
+        <div
+            class="absolute top-[-100px] right-[-100px] w-80 h-80 bg-tertiary-fixed-dim/20 rounded-full blur-[80px] pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-[-50px] left-[-50px] w-64 h-64 bg-secondary-container/30 rounded-full blur-[60px] pointer-events-none">
+        </div>
+        <!-- Header Section (TopAppBar Identity) -->
+        <header class="w-full flex justify-between items-center mb-16 z-10">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-tertiary-fixed-dim text-3xl"
+                    style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                <h1 class="text-primary font-black tracking-tighter text-2xl uppercase">PlayAd Studio</h1>
+            </div>
+            <div class="bg-tertiary-fixed/30 px-3 py-1 rounded-full">
+                <span class="text-on-tertiary-fixed-variant text-[10px] font-bold uppercase tracking-widest">warm &amp;
+                    friendly</span>
+            </div>
+        </header>
+        <!-- Logo Section (Sunset Coral Brand Image) -->
+        <section class="w-full flex justify-center mb-12 relative group z-10">
+            <div class="relative w-64 h-64 flex items-center justify-center">
+                <div class="absolute inset-0 bg-white/40 rounded-3xl blur-md"></div>
+                <img alt="PlayAd Studio Logo"
+                    class="w-56 h-56 object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-105"
+                    data-alt="A 3D translucent orange glass cube with a play button icon inside, floating in a clean, minimalist studio environment with soft shadows. The lighting is warm and cinematic, reflecting the Sunset Coral brand identity with high-end editorial quality and sophisticated tonal layering."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWIMl3yB3xM3KHdEUO2Lx-kUL9X6ucHYUFiGXL7DHswoT33Hs0EO3q-2JzAlGjb2mtyCwDbqeq5DDuEEqOvOm8VSMb5KRkiVZtJvDCEJRO9vJpHu_od9EBPXQz-Dha0ovX6xpKgtljMwIrB9lO8mF5YtWk8-RKBEK5hBW7AeECly8uZakSTNUHrMijiK5eb_ulaSD-SYWqsYVyPkK3Wus3IKvhhhXRJK-HSiFTrKyM0SjI6QQcbCJPWLbl4w_sorf4GsyUHpT42fQ" />
+            </div>
+        </section>
+        <!-- Headline Section -->
+        <section class="w-full text-left mb-10 z-10">
+            <span class="text-secondary text-xs font-bold uppercase tracking-[0.2em] mb-2 block">The Creative
+                Studio</span>
+            <h2 class="text-primary text-4xl font-extrabold tracking-tight leading-tight mb-4">
+                Welcome to the Studio
+            </h2>
+            <p class="text-on-surface-variant text-lg font-medium leading-relaxed">
+                Professional playable ads built in minutes.
+            </p>
+        </section>
+        <!-- Feature Bento Grid (Simplified for Mobile) -->
+        <section class="w-full grid grid-cols-1 gap-4 mb-12 z-10">
+            <div
+                class="bg-surface-container-lowest p-5 rounded-2xl flex items-center gap-4 transition-all duration-300 hover:bg-surface-container-low">
+                <div
+                    class="w-12 h-12 rounded-xl bg-secondary-container/30 flex items-center justify-center text-secondary">
+                    <span class="material-symbols-outlined">dashboard_customize</span>
+                </div>
+                <div>
+                    <h3 class="text-primary font-bold text-sm">Interactive Templates</h3>
+                    <p class="text-on-surface-variant text-xs">Industry-standard layouts ready for engagement.</p>
+                </div>
+            </div>
+            <div
+                class="bg-surface-container-lowest p-5 rounded-2xl flex items-center gap-4 transition-all duration-300 hover:bg-surface-container-low">
+                <div
+                    class="w-12 h-12 rounded-xl bg-tertiary-fixed-dim/20 flex items-center justify-center text-tertiary-fixed-dim">
+                    <span class="material-symbols-outlined">insights</span>
+                </div>
+                <div>
+                    <h3 class="text-primary font-bold text-sm">Real-time Analytics</h3>
+                    <p class="text-on-surface-variant text-xs">Live tracking of user interaction and conversions.</p>
+                </div>
+            </div>
+            <div
+                class="bg-surface-container-lowest p-5 rounded-2xl flex items-center gap-4 transition-all duration-300 hover:bg-surface-container-low">
+                <div
+                    class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary-container">
+                    <span class="material-symbols-outlined">auto_fix_high</span>
+                </div>
+                <div>
+                    <h3 class="text-primary font-bold text-sm">No-Code Editor</h3>
+                    <p class="text-on-surface-variant text-xs">Drag, drop, and launch without technical debt.</p>
+                </div>
+            </div>
+        </section>
+        <!-- Primary CTA -->
+        <footer class="w-full mt-auto z-10">
+            <button
+                class="w-full bg-primary py-5 rounded-2xl flex items-center justify-center gap-3 transition-transform active:scale-95 group overflow-hidden relative shadow-lg">
+                <div
+                    class="absolute inset-0 bg-gradient-to-tr from-primary via-primary-container to-secondary opacity-20">
+                </div>
+                <span class="text-tertiary-fixed-dim font-bold text-xl relative z-10">Let's Go</span>
+                <span
+                    class="material-symbols-outlined text-tertiary-fixed-dim relative z-10 transition-transform group-hover:translate-x-1">arrow_forward</span>
+            </button>
+            <p class="text-center mt-6 text-on-surface-variant/60 text-[10px] uppercase tracking-widest font-bold">
+                © 2024 PlayAd Studio. Engineered for Performance.
+            </p>
+        </footer>
+        <!-- Glassy Navigation Bar Suppression (Mockup Overlay) -->
+        <!-- Suppression logic: Onboarding page doesn't show standard navigation -->
+    </main>
+    <!-- Ambient Light Leak Effect -->
+    <div
+        class="fixed top-0 left-0 w-full h-full pointer-events-none opacity-20 bg-[radial-gradient(circle_at_top_right,_#fdba49_0%,_transparent_25%),radial-gradient(circle_at_bottom_left,_#a3eefd_0%,_transparent_25%)]">
+    </div>
+</body>
+
+</html>

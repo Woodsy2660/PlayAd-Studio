@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PlayAd Studio - Onboarding Step 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#0d1b37",
+                      "secondary-fixed": "#a3eefd",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed-variant": "#614000",
+                      "on-background": "#191c1f",
+                      "on-secondary-fixed-variant": "#004e59",
+                      "error": "#ba1a1a",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#281800",
+                      "surface-container-low": "#f2f4f8",
+                      "tertiary-fixed-dim": "#fdba49",
+                      "surface-tint": "#515e7e",
+                      "tertiary-container": "#382400",
+                      "surface-bright": "#f7f9fd",
+                      "outline": "#75777e",
+                      "background": "#f7f9fd",
+                      "inverse-on-surface": "#eff1f5",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#b9c6eb",
+                      "on-primary-fixed-variant": "#3a4665",
+                      "on-surface": "#191c1f",
+                      "surface-variant": "#e0e2e6",
+                      "surface-container-high": "#e6e8ec",
+                      "primary-fixed": "#d9e2ff",
+                      "on-primary-container": "#828eb1",
+                      "secondary-container": "#a3eefd",
+                      "surface-container-highest": "#e0e2e6",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#001f24",
+                      "secondary-fixed-dim": "#87d2e0",
+                      "surface": "#f7f9fd",
+                      "inverse-surface": "#2d3134",
+                      "primary": "#04122e",
+                      "on-secondary-container": "#176e7b",
+                      "error-container": "#ffdad6",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#eceef2",
+                      "primary-fixed-dim": "#b9c6eb",
+                      "tertiary-fixed": "#ffddaf",
+                      "secondary": "#096875",
+                      "surface-dim": "#d8dade",
+                      "on-surface-variant": "#45464d",
+                      "tertiary": "#1e1100",
+                      "outline-variant": "#c5c6ce",
+                      "primary-container": "#1a2744",
+                      "on-tertiary-container": "#be840f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Plus Jakarta Sans"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-pill {
+            background-color: #fdba49;
+            color: #04122e;
+            border-color: #fdba49;
+        }
+        .game-card-selected {
+            border: 3px solid #096875;
+            background-color: #F0F8FA;
+            transform: scale(1.02);
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface">
+<!-- Top Navigation Anchor (Manual suppression check: Onboarding flow) -->
+<!-- Navigation hidden for focused onboarding journey -->
+<main class="min-h-screen flex flex-col items-center justify-center p-6 bg-surface-container-low">
+<!-- Progress Stepper -->
+<div class="w-full max-w-[650px] mb-8">
+<div class="flex items-center justify-between relative">
+<!-- Progress Line -->
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-surface-variant -z-10 -translate-y-1/2"></div>
+<!-- Step 1 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">1</div>
+<span class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Profile</span>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">2</div>
+<span class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Strategy</span>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed-dim text-primary flex items-center justify-center text-sm font-bold ring-4 ring-tertiary-fixed-dim/20">3</div>
+<span class="text-[10px] uppercase tracking-widest font-bold text-primary">Operations</span>
+</div>
+</div>
+</div>
+<!-- Onboarding Card -->
+<div class="w-full max-w-[650px] bg-surface-container-lowest rounded-xl shadow-sm p-8 md:p-10">
+<header class="mb-10 text-center">
+<h1 class="text-2xl font-bold text-primary tracking-tight mb-2">Set your ad preferences</h1>
+<p class="text-on-surface-variant text-sm">Configure the technical and reward parameters for your first studio project.</p>
+</header>
+<form class="space-y-10">
+<!-- Field 1: Preferred Game Type -->
+<section>
+<label class="block text-xs uppercase tracking-[0.1em] font-extrabold text-secondary mb-4">Preferred Game Type</label>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Card: Catch -->
+<div class="group flex items-center p-4 bg-surface-container-lowest border border-surface-variant rounded-xl cursor-pointer transition-all duration-300 hover:shadow-md game-card-selected">
+<div class="mr-4 text-secondary">
+<span class="material-symbols-outlined !text-3xl" data-icon="catching_pokemon">capture</span>
+</div>
+<div>
+<h4 class="font-bold text-primary text-sm">Catch</h4>
+<p class="text-xs text-on-surface-variant">Users catch falling items to win.</p>
+</div>
+</div>
+<!-- Card: Quiz -->
+<div class="group flex items-center p-4 bg-surface-container-lowest border border-surface-variant rounded-xl cursor-pointer transition-all duration-300 hover:shadow-md">
+<div class="mr-4 text-secondary">
+<span class="material-symbols-outlined !text-3xl" data-icon="quiz">quiz</span>
+</div>
+<div>
+<h4 class="font-bold text-primary text-sm">Quiz</h4>
+<p class="text-xs text-on-surface-variant">Knowledge-based interactive challenges.</p>
+</div>
+</div>
+<!-- Card: Spin to Win -->
+<div class="group flex items-center p-4 bg-surface-container-lowest border border-surface-variant rounded-xl cursor-pointer transition-all duration-300 hover:shadow-md">
+<div class="mr-4 text-secondary">
+<span class="material-symbols-outlined !text-3xl" data-icon="progress_activity">progress_activity</span>
+</div>
+<div>
+<h4 class="font-bold text-primary text-sm">Spin to Win</h4>
+<p class="text-xs text-on-surface-variant">Classic wheel-based prize mechanic.</p>
+</div>
+</div>
+<!-- Card: Match -->
+<div class="group flex items-center p-4 bg-surface-container-lowest border border-surface-variant rounded-xl cursor-pointer transition-all duration-300 hover:shadow-md">
+<div class="mr-4 text-secondary">
+<span class="material-symbols-outlined !text-3xl" data-icon="grid_view">grid_view</span>
+</div>
+<div>
+<h4 class="font-bold text-primary text-sm">Match</h4>
+<p class="text-xs text-on-surface-variant">Classic tile matching interactions.</p>
+</div>
+</div>
+<!-- Card: Runner -->
+<div class="group flex items-center p-4 bg-surface-container-lowest border border-surface-variant rounded-xl cursor-pointer transition-all duration-300 hover:shadow-md">
+<div class="mr-4 text-secondary">
+<span class="material-symbols-outlined !text-3xl" data-icon="directions_run">directions_run</span>
+</div>
+<div>
+<h4 class="font-bold text-primary text-sm">Runner</h4>
+<p class="text-xs text-on-surface-variant">Avoid obstacles in a scrolling world.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Field 2: Ad Reward Type -->
+<section>
+<label class="block text-xs uppercase tracking-[0.1em] font-extrabold text-secondary mb-4">Ad Reward Type</label>
+<div class="flex flex-wrap gap-3">
+<button class="px-5 py-2.5 rounded-full border border-outline-variant text-sm font-medium transition-all active-pill" type="button">Discount Code</button>
+<button class="px-5 py-2.5 rounded-full border border-outline-variant text-sm font-medium transition-all hover:bg-surface-container-high" type="button">Free Trial</button>
+<button class="px-5 py-2.5 rounded-full border border-outline-variant text-sm font-medium transition-all hover:bg-surface-container-high" type="button">Entry to Win</button>
+<button class="px-5 py-2.5 rounded-full border border-outline-variant text-sm font-medium transition-all hover:bg-surface-container-high" type="button">None</button>
+</div>
+</section>
+<!-- Field 3: Deployment Channels -->
+<section>
+<label class="block text-xs uppercase tracking-[0.1em] font-extrabold text-secondary mb-4">Deployment Channels</label>
+<div class="grid grid-cols-2 gap-y-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input checked="" class="w-5 h-5 rounded border-outline text-secondary focus:ring-secondary cursor-pointer" type="checkbox"/>
+</div>
+<span class="text-sm font-medium text-on-surface">Mobile Apps</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input checked="" class="w-5 h-5 rounded border-outline text-secondary focus:ring-secondary cursor-pointer" type="checkbox"/>
+</div>
+<span class="text-sm font-medium text-on-surface">Websites</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input class="w-5 h-5 rounded border-outline text-secondary focus:ring-secondary cursor-pointer" type="checkbox"/>
+</div>
+<span class="text-sm font-medium text-on-surface">Social Media Ads</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input class="w-5 h-5 rounded border-outline text-secondary focus:ring-secondary cursor-pointer" type="checkbox"/>
+</div>
+<span class="text-sm font-medium text-on-surface">Email Campaigns</span>
+</label>
+</div>
+</section>
+<!-- Footer Actions -->
+<div class="pt-8 flex items-center justify-between border-t-0">
+<a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Back</a>
+<button class="h-[52px] px-8 bg-tertiary-fixed-dim text-primary font-bold rounded-lg flex items-center gap-3 transition-transform active:scale-95 shadow-lg shadow-tertiary-fixed-dim/20 hover:brightness-105" type="submit">
+                        Launch Editor
+                        <span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Footer Visual Branding -->
+<footer class="mt-12 text-center">
+<p class="text-[10px] font-['Plus_Jakarta_Sans'] text-on-surface-variant uppercase tracking-widest">© 2024 PlayAd Studio. Engineered for Performance.</p>
+</footer>
+</main>
+<!-- Background Decoration -->
+<div class="fixed top-0 right-0 -z-20 opacity-10">
+<div class="w-[800px] h-[800px] bg-secondary-container rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+</div>
+<div class="fixed bottom-0 left-0 -z-20 opacity-10">
+<div class="w-[600px] h-[600px] bg-tertiary-fixed rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2"></div>
+</div>
+</body></html>

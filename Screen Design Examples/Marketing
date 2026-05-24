@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>PlayAd Studio - Brand Setup</title>
+  <!-- Material Symbols -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Plus Jakarta Sans & JetBrains Mono -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#191c1f",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed-dim": "#b9c6eb",
+            "surface-bright": "#f7f9fd",
+            "on-primary-container": "#828eb1",
+            "inverse-surface": "#2d3134",
+            "secondary-container": "#a3eefd",
+            "primary": "#04122e",
+            "surface-container-low": "#f2f4f8",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#281800",
+            "outline-variant": "#c5c6ce",
+            "inverse-primary": "#b9c6eb",
+            "outline": "#75777e",
+            "tertiary": "#1e1100",
+            "primary-container": "#1a2744",
+            "secondary-fixed-dim": "#87d2e0",
+            "on-secondary-fixed": "#001f24",
+            "on-tertiary-fixed-variant": "#614000",
+            "on-surface-variant": "#45464d",
+            "on-secondary-fixed-variant": "#004e59",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-container-highest": "#e0e2e6",
+            "on-tertiary-container": "#be840f",
+            "secondary": "#096875",
+            "tertiary-fixed": "#ffddaf",
+            "inverse-on-surface": "#eff1f5",
+            "primary-fixed": "#d9e2ff",
+            "tertiary-fixed-dim": "#fdba49",
+            "on-surface": "#191c1f",
+            "secondary-fixed": "#a3eefd",
+            "on-primary-fixed-variant": "#3a4665",
+            "error-container": "#ffdad6",
+            "background": "#f7f9fd",
+            "on-secondary-container": "#176e7b",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#0d1b37",
+            "surface-variant": "#e0e2e6",
+            "surface-dim": "#d8dade",
+            "surface-tint": "#515e7e",
+            "surface-container-high": "#e6e8ec",
+            "on-secondary": "#ffffff",
+            "error": "#ba1a1a",
+            "tertiary-container": "#382400",
+            "surface-container": "#eceef2",
+            "surface": "#f7f9fd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body": ["Plus Jakarta Sans"],
+            "label": ["Plus Jakarta Sans"]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass-effect {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-surface font-body selection:bg-tertiary-fixed-dim/30">
+  <!-- Suppression of Nav Shell for Task-Focused Onboarding -->
+  <header
+    class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-[#04122e]/80 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center px-6 h-16">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-[#04122e] dark:text-[#fdba49] text-2xl" data-icon="play_circle"
+        data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+      <span class="text-xl font-black text-[#04122e] dark:text-white tracking-tighter">PlayAd Studio</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="font-['JetBrains_Mono'] text-xs font-bold text-secondary">STEP 02/04</span>
+      <div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+        <span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+      </div>
+    </div>
+  </header>
+  <main class="pt-24 pb-12 px-6 max-w-xl mx-auto min-h-screen">
+    <!-- Editorial Header Section -->
+    <section class="mb-12">
+      <div class="flex flex-col gap-1 mb-2">
+        <span class="text-xs uppercase tracking-[0.2em] font-bold text-secondary">Identity Architect</span>
+        <h1 class="text-4xl font-extrabold tracking-tight text-primary leading-tight">Brand Setup</h1>
+      </div>
+      <p class="text-on-surface-variant max-w-[85%] leading-relaxed">
+        Let's define your studio's visual core. These settings will automatically style your upcoming playable ads for a
+        cohesive user experience.
+      </p>
+    </section>
+    <!-- Main Content Form -->
+    <div class="space-y-10">
+      <!-- Studio Details Group -->
+      <section class="space-y-6">
+        <div class="group">
+          <label
+            class="block text-[10px] font-black uppercase tracking-widest text-outline mb-2 group-focus-within:text-secondary transition-colors">Studio
+            Name</label>
+          <div class="relative">
+            <input
+              class="w-full bg-surface-container-lowest border-none border-b-2 border-transparent focus:ring-0 focus:border-secondary transition-all px-0 py-3 text-lg font-medium placeholder:text-outline-variant/50"
+              placeholder="e.g. Sunset Interactive" type="text" />
+          </div>
+        </div>
+        <div class="group">
+          <label
+            class="block text-[10px] font-black uppercase tracking-widest text-outline mb-2 group-focus-within:text-secondary transition-colors">Brand
+            Website</label>
+          <div class="relative">
+            <input
+              class="w-full bg-surface-container-lowest border-none border-b-2 border-transparent focus:ring-0 focus:border-secondary transition-all px-0 py-3 text-lg font-medium placeholder:text-outline-variant/50"
+              placeholder="https://yourstudio.com" type="url" />
+          </div>
+        </div>
+      </section>
+      <!-- Primary Brand Accent Selector (Bento Style Card) -->
+      <section>
+        <label class="block text-[10px] font-black uppercase tracking-widest text-outline mb-4">Primary Brand
+          Accent</label>
+        <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm shadow-primary/5 space-y-6">
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-xl font-bold text-primary">Sunset coral</h3>
+              <p class="text-sm text-on-surface-variant mt-1 leading-snug">
+                Warm, away from sea-of-blue SaaS. Friendlier to small business.
+              </p>
+            </div>
+            <div class="px-3 py-1 bg-[#ffedec] rounded-full">
+              <span class="text-[10px] font-bold text-[#ff5733] uppercase tracking-wide">warm &amp; friendly</span>
+            </div>
+          </div>
+          <!-- Palette Visualizer -->
+          <div class="flex gap-3">
+            <div class="w-12 h-12 rounded-xl bg-[#fffcf7] border border-outline-variant/20 shadow-inner"></div>
+            <div class="w-12 h-12 rounded-xl bg-[#2a1b3d] shadow-md"></div>
+            <div
+              class="w-12 h-12 rounded-xl bg-[#ff5733] ring-4 ring-tertiary-fixed-dim/30 shadow-lg flex items-center justify-center">
+              <span class="material-symbols-outlined text-white text-lg" data-icon="check">check</span>
+            </div>
+          </div>
+          <!-- Preview Area -->
+          <div class="relative h-48 w-full rounded-xl overflow-hidden bg-surface flex items-center justify-center p-8">
+            <img class="absolute inset-0 w-full h-full object-cover opacity-10"
+              data-alt="A clean minimalist background with subtle geometric light patterns in warm coral and deep navy tones, echoing a sophisticated tech studio environment with soft shadows and editorial lighting."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiSiBKkzTaBESAOMiozCYdytHNjnOMUcnYcKwhpRFpJeAHo60rFyEABvnvjdBqR7aH7YgqtUtWFsGEobsrmBv38gDVdFIypJLv5_rIa_lWLGfv4t-bK8gA-TonqpJTukYw9x-jorHSmtJTKmPZO8y1RHT2WpM2atLjF51asfhnEDd-eX5aca_29YpWlODkiRJzvGx2Zxy5zV_7GPDehnjFZSOwaGZm_iuIytYKo2QhQiwP07zqhfLBENbQ86lxCo-6WKE7NFC0MVY" />
+            <div
+              class="relative z-10 w-full max-w-xs bg-white/40 glass-effect p-6 rounded-2xl shadow-xl border border-white/20">
+              <h4 class="text-[#2a1b3d] font-bold text-lg leading-tight mb-2">Make every ad worth playing.</h4>
+              <p class="text-xs text-[#2a1b3d]/60 mb-4">Drag, drop, launch — no code, no agency.</p>
+              <button
+                class="bg-[#2a1b3d] text-white text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-lg flex items-center gap-2">
+                Get started
+                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Advanced Tonal Shifts for selection -->
+      <section class="grid grid-cols-2 gap-4">
+        <div
+          class="p-4 rounded-2xl bg-surface-container border border-outline-variant/10 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
+          <div class="w-6 h-6 rounded-full bg-secondary mb-2"></div>
+          <p class="text-[10px] font-bold uppercase tracking-tighter">Ocean Deep</p>
+        </div>
+        <div
+          class="p-4 rounded-2xl bg-surface-container border border-outline-variant/10 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
+          <div class="w-6 h-6 rounded-full bg-on-tertiary-container mb-2"></div>
+          <p class="text-[10px] font-bold uppercase tracking-tighter">Forest Ash</p>
+        </div>
+      </section>
+    </div>
+    <!-- Sticky Bottom Action (Suppressed standard footer for flow) -->
+    <div class="mt-16 space-y-6">
+      <button
+        class="w-full bg-tertiary-fixed-dim hover:brightness-105 active:scale-[0.98] transition-all py-5 rounded-2xl shadow-xl shadow-tertiary-fixed-dim/20 flex items-center justify-center gap-3 group">
+        <span class="text-primary font-bold text-lg">Continue to Assets</span>
+        <span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform"
+          data-icon="chevron_right">chevron_right</span>
+      </button>
+      <p class="text-center text-[10px] text-outline font-medium tracking-[0.2em] uppercase">
+        Step 2 of 4 — Assets Setup Next
+      </p>
+    </div>
+  </main>
+  <!-- Editorial Style Footer (Suppressed Navigation Drawer as per Task-Focused instruction) -->
+  <footer class="w-full py-12 bg-[#f7f9fd] dark:bg-[#04122e] flex flex-col items-center gap-4">
+    <div class="flex items-center gap-2 opacity-40 grayscale">
+      <span class="material-symbols-outlined text-sm" data-icon="play_circle">play_circle</span>
+      <span class="text-xs font-bold tracking-widest uppercase">PlayAd Studio</span>
+    </div>
+    <div class="flex gap-6">
+      <a class="text-[10px] text-[#45464d] uppercase tracking-[0.15em] hover:text-[#096875] transition-colors"
+        href="#">Privacy Policy</a>
+      <a class="text-[10px] text-[#45464d] uppercase tracking-[0.15em] hover:text-[#096875] transition-colors"
+        href="#">Help Center</a>
+    </div>
+    <p class="text-[10px] text-[#45464d] opacity-50 uppercase tracking-widest mt-2">© 2024 PlayAd Studio. Engineered for
+      Performance.</p>
+  </footer>
+</body>
+
+</html>
