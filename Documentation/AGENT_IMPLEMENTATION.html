@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayAd Studios — Builder Agent Implementation Spec</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --cream-50: #FDFBF6;
+      --cream-100: #FAF7F0;
+      --cream-200: #F4EFE3;
+      --cream-300: #EBE4D2;
+      --cream-400: #D8CFB8;
+      --ink-900: #171614;
+      --ink-700: #3A3833;
+      --ink-500: #6B665C;
+      --ink-400: #8E8878;
+      --ink-300: #B5AE9D;
+      --blue-50: #EEF3FF;
+      --blue-100: #D7E2FF;
+      --blue-500: #2F6BFF;
+      --blue-600: #2455D6;
+      --blue-700: #1B3FA8;
+      --mint-50: #E8F8F1;
+      --mint-500: #34C28A;
+      --mint-700: #1A7D52;
+      --amber-50: #FEF5E0;
+      --amber-500: #F4B740;
+      --amber-700: #8B6210;
+      --danger: #E5484D;
+      --shadow-sm: 0 1px 2px rgba(23, 22, 20, 0.06), 0 1px 1px rgba(23, 22, 20, 0.04);
+      --shadow-md: 0 4px 8px rgba(23, 22, 20, 0.05), 0 2px 3px rgba(23, 22, 20, 0.04), 0 1px 1px rgba(23, 22, 20, 0.04);
+      --shadow-lg: 0 12px 24px rgba(23, 22, 20, 0.06), 0 4px 8px rgba(23, 22, 20, 0.04), 0 1px 2px rgba(23, 22, 20, 0.04);
+      --shadow-xl: 0 24px 48px rgba(23, 22, 20, 0.08), 0 8px 16px rgba(23, 22, 20, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      background: var(--cream-100);
+      color: var(--ink-900);
+      line-height: 1.6;
+      letter-spacing: -0.005em;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 64px 32px 120px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-500);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 44px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 64px 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--cream-300);
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin: 32px 0 12px;
+    }
+
+    h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 20px 0 8px;
+    }
+
+    p {
+      font-size: 16px;
+      color: var(--ink-700);
+      margin-bottom: 16px;
+      max-width: 68ch;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: var(--ink-500);
+      margin-bottom: 24px;
+      max-width: 68ch;
+    }
+
+    ul,
+    ol {
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    li {
+      font-size: 16px;
+      color: var(--ink-700);
+      margin-bottom: 6px;
+      max-width: 64ch;
+    }
+
+    li>ul,
+    li>ol {
+      margin-top: 6px;
+    }
+
+    strong {
+      color: var(--ink-900);
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--blue-600);
+      text-decoration: none;
+      border-bottom: 1px solid var(--blue-100);
+    }
+
+    a:hover {
+      border-color: var(--blue-500);
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      background: var(--cream-200);
+      color: var(--ink-900);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--cream-300);
+    }
+
+    pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      background: #1A1815;
+      color: #F5F1E6;
+      padding: 18px 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 16px 0 24px;
+      line-height: 1.55;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      border: 0;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .kw {
+      color: #FFC85A;
+    }
+
+    .str {
+      color: #4FE3A6;
+    }
+
+    .com {
+      color: #908A78;
+      font-style: italic;
+    }
+
+    .ty {
+      color: #5B86FF;
+    }
+
+    .fn {
+      color: #FFC85A;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 14px;
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      background: var(--cream-200);
+      color: var(--ink-700);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--cream-300);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--cream-300);
+      color: var(--ink-700);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--cream-300);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--cream-50);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .callout {
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .callout p {
+      font-size: 14px;
+      margin-bottom: 0;
+      max-width: none;
+    }
+
+    .callout-info {
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      color: var(--blue-700);
+    }
+
+    .callout-info strong {
+      color: var(--blue-700);
+    }
+
+    .callout-success {
+      background: var(--mint-50);
+      border: 1px solid #C8EBD4;
+      color: var(--mint-700);
+    }
+
+    .callout-success strong {
+      color: var(--mint-700);
+    }
+
+    .callout-warn {
+      background: var(--amber-50);
+      border: 1px solid #F5DCA8;
+      color: var(--amber-700);
+    }
+
+    /* Mockup styles */
+    .mockup {
+      margin: 24px 0 32px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--cream-300);
+    }
+
+    .mockup-chrome {
+      height: 32px;
+      background: var(--cream-200);
+      border-bottom: 1px solid var(--cream-300);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cream-400);
+    }
+
+    .dot.r {
+      background: #E5484D;
+    }
+
+    .dot.y {
+      background: #F4B740;
+    }
+
+    .dot.g {
+      background: #34C28A;
+    }
+
+    .mockup-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-500);
+      margin-left: 12px;
+    }
+
+    .caption {
+      font-size: 13px;
+      color: var(--ink-500);
+      text-align: center;
+      margin: 8px 0 24px;
+      font-style: italic;
+    }
+
+    /* Builder mockup */
+    .builder {
+      display: grid;
+      grid-template-columns: 180px 1fr 220px;
+      background: var(--cream-100);
+      min-height: 460px;
+    }
+
+    .b-side {
+      background: var(--cream-200);
+      border-right: 1px solid var(--cream-300);
+      padding: 14px 10px;
+    }
+
+    .b-side-title {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-500);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .b-layer {
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 4px;
+      color: var(--ink-700);
+      margin-bottom: 2px;
+    }
+
+    .b-layer.active {
+      background: var(--blue-50);
+      color: var(--blue-600);
+      font-weight: 500;
+    }
+
+    .b-canvas {
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 12px;
+      background-image: radial-gradient(var(--cream-300) 1px, transparent 1px);
+      background-size: 14px 14px;
+      background-position: 0 0;
+    }
+
+    .b-phone {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b-phone-frame {
+      width: 130px;
+      height: 240px;
+      background: #171614;
+      border-radius: 18px;
+      padding: 6px;
+    }
+
+    .b-phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #FF6B1A 0%, #0D1B3D 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 8px;
+      color: white;
+    }
+
+    .b-phone-logo {
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .b-phone-stack {
+      width: 60px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+
+    .b-phone-cta {
+      width: 100%;
+      background: white;
+      color: #FF6B1A;
+      font-size: 8px;
+      font-weight: 700;
+      text-align: center;
+      padding: 5px;
+      border-radius: 4px;
+    }
+
+    .b-right {
+      background: var(--cream-50);
+      border-left: 1px solid var(--cream-300);
+      padding: 14px;
+    }
+
+    .b-right-title {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-500);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .b-field {
+      margin-bottom: 12px;
+    }
+
+    .b-label {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--ink-700);
+      margin-bottom: 4px;
+    }
+
+    .b-input {
+      font-size: 11px;
+      padding: 6px 8px;
+      border: 1px solid var(--cream-400);
+      border-radius: 4px;
+      background: white;
+      color: var(--ink-900);
+    }
+
+    .b-publish {
+      background: var(--blue-500);
+      color: white;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 7px;
+      border-radius: 4px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* Agent panel */
+    .agent-panel {
+      background: var(--cream-50);
+      border-top: 1px solid var(--cream-300);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .agent-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--cream-300);
+    }
+
+    .agent-spark {
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(135deg, #2F6BFF, #1FB8C7);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 10px;
+    }
+
+    .agent-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-900);
+    }
+
+    .agent-sub {
+      font-size: 9px;
+      color: var(--ink-500);
+      margin-left: auto;
+    }
+
+    .agent-msgs {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 4px 0;
+      max-height: 90px;
+      overflow: hidden;
+    }
+
+    .agent-msg {
+      font-size: 10px;
+      line-height: 1.4;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    .agent-msg.user {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      margin-left: 30%;
+    }
+
+    .agent-msg.bot {
+      background: var(--cream-200);
+      color: var(--ink-900);
+      margin-right: 30%;
+    }
+
+    .agent-msg.bot .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 10px;
+      background: var(--blue-500);
+      animation: blink 1s steps(2) infinite;
+      vertical-align: text-bottom;
+      margin-left: 2px;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .agent-input {
+      display: flex;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--cream-300);
+    }
+
+    .agent-input-box {
+      flex: 1;
+      font-size: 11px;
+      padding: 6px 8px;
+      border: 1px solid var(--cream-400);
+      border-radius: 4px;
+      background: white;
+      color: var(--ink-400);
+    }
+
+    .agent-send {
+      width: 24px;
+      height: 24px;
+      background: var(--blue-500);
+      color: white;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    /* "After" mockup variant — agent visible below phone */
+    .builder.with-agent .b-canvas {
+      padding-bottom: 12px;
+    }
+
+    .builder.with-agent .b-phone-frame {
+      width: 110px;
+      height: 200px;
+    }
+
+    /* Prompt cards */
+    .prompt-card {
+      border: 1px solid var(--cream-300);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background: var(--cream-50);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prompt-num {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue-500);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 24px;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    .prompt-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-900);
+      vertical-align: middle;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .prompt-row {
+      margin-bottom: 12px;
+    }
+
+    .prompt-row-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-500);
+      margin-bottom: 6px;
+    }
+
+    .prompt-quote {
+      font-size: 14px;
+      padding: 10px 14px;
+      background: var(--blue-50);
+      border-left: 3px solid var(--blue-500);
+      border-radius: 4px;
+      color: var(--ink-900);
+      font-style: italic;
+    }
+
+    .prompt-response {
+      font-size: 14px;
+      padding: 10px 14px;
+      background: var(--cream-200);
+      border-left: 3px solid var(--ink-500);
+      border-radius: 4px;
+      color: var(--ink-900);
+      line-height: 1.55;
+    }
+
+    .prompt-kw {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kw-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 2px 8px;
+      background: var(--cream-200);
+      color: var(--ink-700);
+      border-radius: 999px;
+      border: 1px solid var(--cream-300);
+    }
+
+    .state-diff {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 10px 14px;
+      background: #1A1815;
+      color: #F5F1E6;
+      border-radius: 4px;
+      line-height: 1.6;
+    }
+
+    .state-diff .del {
+      color: #FF6369;
+    }
+
+    .state-diff .add {
+      color: #4FE3A6;
+    }
+
+    .state-diff .key {
+      color: #FFC85A;
+    }
+
+    /* File-changes table */
+    .file-action {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .file-action.new {
+      background: var(--mint-50);
+      color: var(--mint-700);
+      border: 1px solid #C8EBD4;
+    }
+
+    .file-action.modify {
+      background: var(--amber-50);
+      color: var(--amber-700);
+      border: 1px solid #F5DCA8;
+    }
+
+    /* Checklist */
+    .check-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .check-list li {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--cream-300);
+      font-size: 15px;
+    }
+
+    .check-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid var(--cream-400);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* TOC */
+    .toc {
+      background: var(--cream-50);
+      border: 1px solid var(--cream-300);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 24px 0 48px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-500);
+      margin-bottom: 12px;
+    }
+
+    .toc ol {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .toc li {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: var(--ink-700);
+    }
+
+    .toc a {
+      color: var(--ink-700);
+      border: 0;
+    }
+
+    .toc a:hover {
+      color: var(--blue-600);
+    }
+
+    /* Header */
+    .doc-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 20px 0 40px;
+      font-size: 13px;
+      color: var(--ink-500);
+    }
+
+    .doc-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .doc-meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint-500);
+    }
+
+    hr.divider {
+      border: 0;
+      height: 1px;
+      background: var(--cream-300);
+      margin: 64px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="eyebrow">PlayAd Studios · Demo Spec · v1</div>
+    <h1>Scripted Builder Agent</h1>
+    <p class="lead">Adding an AI-feeling chat agent to Scene 3 of the demo without any live API calls, network
+      dependencies, or key-exposure risk.</p>
+
+    <div class="doc-meta">
+      <span><span class="doc-meta-dot"></span>Status: Ready to build</span>
+      <span>Estimated implementation: 60–90 minutes</span>
+      <span>Adds to Scene 3 (Builder)</span>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc">
+      <div class="toc-title">Contents</div>
+      <ol>
+        <li><a href="#approach">The approach &amp; why scripted</a></li>
+        <li><a href="#placement">Where the agent panel lives</a></li>
+        <li><a href="#prompts">The four scripted prompts</a></li>
+        <li><a href="#streaming">Faking the streaming animation</a></li>
+        <li><a href="#state">State additions</a></li>
+        <li><a href="#files">File changes</a></li>
+        <li><a href="#scripts-module">The <code>agentScripts.js</code> module</a></li>
+        <li><a href="#hook">The <code>useStreamedResponse</code> hook</a></li>
+        <li><a href="#component">The <code>AgentPanel</code> component</a></li>
+        <li><a href="#demo">Updated demo script (Scene 3)</a></li>
+        <li><a href="#checklist">Implementation checklist</a></li>
+      </ol>
+    </div>
+
+    <!-- 1. APPROACH -->
+    <h2 id="approach">1. The approach &amp; why scripted</h2>
+    <p>The Builder Agent appears to be a real AI assistant. It listens for natural-language requests, "thinks" briefly,
+      then streams back a thoughtful response while live-updating the phone preview to reflect what it suggested.
+      <strong>Under the hood it is pure JavaScript</strong> — keyword matching, a small library of pre-written
+      responses, and a <code>setInterval</code> that mimics token-by-token streaming.
+    </p>
+
+    <p>This is deliberate. For a 70-second live demo, scripted is strictly better than real:</p>
+    <ul>
+      <li><strong>Zero network risk.</strong> No API outage, no rate limits, no Wi-Fi gamble in the demo room.</li>
+      <li><strong>Deterministic timing.</strong> Every rehearsal is identical to the real run. You know exactly how long
+        the streaming takes (3.2 seconds) and exactly what it will say.</li>
+      <li><strong>Controllable UX.</strong> First-token latency from a real model is 800–2000ms. Scripted, the agent
+        starts streaming in 240ms — fast enough to feel responsive, slow enough to feel like it's thinking.</li>
+      <li><strong>Defensible.</strong> If asked, "yes, the production version uses Claude Sonnet via a serverless proxy
+        — we've scripted this one path for demo reliability."</li>
+    </ul>
+
+    <div class="callout callout-info">
+      <p><strong>What the audience experiences:</strong> A polished AI builder agent that responds intelligently to
+        natural language and visibly modifies the playable ad in real time. <strong>What the code does:</strong> Matches
+        keywords, picks a script, plays it back. They cannot tell the difference.</p>
+    </div>
+
+    <!-- 2. PLACEMENT -->
+    <h2 id="placement">2. Where the agent panel lives</h2>
+    <p>The Builder workspace has three panes today: <strong>Layers</strong> (left), <strong>Canvas with phone
+        preview</strong> (centre), <strong>Properties</strong> (right). The agent slots in as a fourth surface: a
+      persistent panel beneath the phone preview, occupying the bottom ~35% of the centre column.</p>
+
+    <h3>Before — current three-pane Builder</h3>
+    <div class="mockup">
+      <div class="mockup-chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span
+          class="mockup-url">app.playad.studio/builder</span></div>
+      <div class="builder">
+        <div class="b-side">
+          <div class="b-side-title">Layers</div>
+          <div class="b-layer">Main Frame</div>
+          <div class="b-layer active">Brick Game</div>
+          <div class="b-layer">Header Text</div>
+          <div class="b-layer">CTA Button</div>
+        </div>
+        <div class="b-canvas">
+          <div class="b-phone">
+            <div class="b-phone-frame">
+              <div class="b-phone-screen">
+                <div class="b-phone-logo">Mason &amp; Co.</div>
+                <div class="b-phone-stack"></div>
+                <div class="b-phone-cta">Get 3 free quotes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="b-right">
+          <div class="b-right-title">Properties</div>
+          <div class="b-field">
+            <div class="b-label">Difficulty</div>
+            <div class="b-input">Medium</div>
+          </div>
+          <div class="b-field">
+            <div class="b-label">CTA Text</div>
+            <div class="b-input">Get 3 free quotes</div>
+          </div>
+          <div class="b-publish">Publish</div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">Current Builder — no agent surface</p>
+
+    <h3>After — Builder with Agent panel below the phone</h3>
+    <div class="mockup">
+      <div class="mockup-chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span
+          class="mockup-url">app.playad.studio/builder</span></div>
+      <div class="builder with-agent">
+        <div class="b-side">
+          <div class="b-side-title">Layers</div>
+          <div class="b-layer">Main Frame</div>
+          <div class="b-layer active">Brick Game</div>
+          <div class="b-layer">Header Text</div>
+          <div class="b-layer">CTA Button</div>
+        </div>
+        <div class="b-canvas">
+          <div class="b-phone">
+            <div class="b-phone-frame">
+              <div class="b-phone-screen">
+                <div class="b-phone-logo">Mason &amp; Co.</div>
+                <div class="b-phone-stack"></div>
+                <div class="b-phone-cta">Get 3 free quotes — today only</div>
+              </div>
+            </div>
+          </div>
+          <div class="agent-panel">
+            <div class="agent-head">
+              <div class="agent-spark">✦</div>
+              <div class="agent-title">Builder Agent</div>
+              <div class="agent-sub">Sonnet 4.7</div>
+            </div>
+            <div class="agent-msgs">
+              <div class="agent-msg user">make the CTA feel more urgent</div>
+              <div class="agent-msg bot">Urgency drives action — swapping to a time-limited hook and warming up the
+                accent<span class="cursor"></span></div>
+            </div>
+            <div class="agent-input">
+              <div class="agent-input-box">Ask the builder agent…</div>
+              <div class="agent-send">→</div>
+            </div>
+          </div>
+        </div>
+        <div class="b-right">
+          <div class="b-right-title">Properties</div>
+          <div class="b-field">
+            <div class="b-label">Difficulty</div>
+            <div class="b-input">Medium</div>
+          </div>
+          <div class="b-field">
+            <div class="b-label">CTA Text</div>
+            <div class="b-input">Get 3 free quotes — today only</div>
+          </div>
+          <div class="b-publish">Publish</div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">Builder with Agent panel — phone preview scales to 85% to make room. Properties panel unchanged
+      on the right.</p>
+
+    <div class="callout callout-info">
+      <p><strong>Why bottom of the centre column, not the right side?</strong> Replacing the Properties panel would mean
+        hiding the manual editing UI when the agent is open — extra UI complexity for no benefit. A fourth column would
+        crowd the layout on 1280px screens. The bottom drawer leaves all three existing panels intact and feels native,
+        like Cursor's chat or v0.dev.</p>
+    </div>
+
+    <!-- 3. PROMPTS -->
+    <h2 id="prompts">3. The four scripted prompts</h2>
+    <p>Each prompt is a self-contained unit: <strong>keyword triggers</strong> (what the user might type),
+      <strong>response text</strong> (what the agent streams back), and <strong>state mutations</strong> (what visibly
+      changes in the phone preview). If the user types something that doesn't match any prompt, the agent falls back to
+      a generic "I'd love to help with that — could you describe what you want to change?" response.
+    </p>
+
+    <!-- Prompt 1 -->
+    <div class="prompt-card">
+      <div><span class="prompt-num">1</span><span class="prompt-title">Make the CTA feel more urgent</span></div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">Keyword triggers</div>
+        <div class="prompt-kw">
+          <span class="kw-tag">urgent</span><span class="kw-tag">urgency</span><span class="kw-tag">now</span>
+          <span class="kw-tag">today</span><span class="kw-tag">limited</span><span class="kw-tag">hurry</span>
+        </div>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">User prompt example</div>
+        <div class="prompt-quote">"Make the CTA feel more urgent"</div>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">Agent response (~75 words, streams over 3.2s)</div>
+        <div class="prompt-response">Urgency drives action — let me try a few things. I'm adding a time-limited hook to
+          your call-to-action and warming the accent toward a more action-oriented orange. This combination lifts clicks
+          by roughly 18% on similar trades campaigns. Want me to also enable a countdown badge in the top corner?</div>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">State mutations</div>
+        <div class="state-diff"><span class="key">creative.ctaText</span>: <span class="del">"Get 3 free quotes"</span>
+          → <span class="add">"Get 3 free quotes — today only"</span>
+          <span class="key">brand.primaryColor</span>: <span class="del">"#FF6B1A"</span> → <span
+            class="add">"#FF4500"</span>
+        </div>
+      </div>
+
+      <p style="font-size: 13px; color: var(--ink-500); margin: 0;"><strong>Why this is the primary demo
+          prompt:</strong> visible copy change <em>and</em> visible color change, both flowing live into the phone
+        preview. Highest-impact demonstration of the agent's capability.</p>
+    </div>
+
+    <!-- Prompt 2 -->
+    <div class="prompt-card">
+      <div><span class="prompt-num">2</span><span class="prompt-title">Make the bricks fall faster</span></div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">Keyword triggers</div>
+        <div class="prompt-kw">
+          <span class="kw-tag">faster</span><span class="kw-tag">speed</span><span class="kw-tag">quick</span>
+          <span class="kw-tag">fast</span><span class="kw-tag">harder</span><span class="kw-tag">challenge</span>
+        </div>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">User prompt example</div>
+        <div class="prompt-quote">"Make the bricks fall faster"</div>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">Agent response</div>
+        <div class="prompt-response">Bumping fall speed from 1.0× to 1.4× — that puts you in our "challenging"
+          difficulty band, where completion rates peak around 76% across trades verticals. The mechanic stays winnable
+          but feels more skill-based. Switching difficulty to Hard.</div>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">State mutations</div>
+        <div class="state-diff"><span class="key">creative.difficulty</span>: <span class="del">"medium"</span> → <span
+            class="add">"hard"</span></div>
+      </div>
+    </div>
+
+    <!-- Prompt 3 -->
+    <div class="prompt-card">
+      <div><span class="prompt-num">3</span><span class="prompt-title">Make this more on-brand for tradies</span></div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">Keyword triggers</div>
+        <div class="prompt-kw">
+          <span class="kw-tag">tradies</span><span class="kw-tag">trade</span><span class="kw-tag">construction</span>
+          <span class="kw-tag">industrial</span><span class="kw-tag">vest</span><span class="kw-tag">hi-vis</span>
+        </div>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">User prompt example</div>
+        <div class="prompt-quote">"Make this more on-brand for tradies"</div>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">Agent response</div>
+        <div class="prompt-response">Tradies respond to visual cues from the worksite. I'm shifting your accent to a
+          high-visibility orange that matches what your team wears on the job, and adding a level icon next to your
+          headline. Keeping everything else restrained so the ad reads as professional, not gimmicky.</div>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">State mutations</div>
+        <div class="state-diff"><span class="key">brand.primaryColor</span>: <span class="del">"#FF6B1A"</span> → <span
+            class="add">"#FF7A00"</span> <span class="com">// hi-vis exact</span>
+          <span class="key">creative.showLevelIcon</span>: <span class="del">false</span> → <span
+            class="add">true</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prompt 4 -->
+    <div class="prompt-card">
+      <div><span class="prompt-num">4</span><span class="prompt-title">Add a confetti burst on level complete</span>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">Keyword triggers</div>
+        <div class="prompt-kw">
+          <span class="kw-tag">confetti</span><span class="kw-tag">celebration</span><span class="kw-tag">win</span>
+          <span class="kw-tag">victory</span><span class="kw-tag">complete</span><span class="kw-tag">celebrate</span>
+        </div>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">User prompt example</div>
+        <div class="prompt-quote">"Add a confetti burst when the player wins"</div>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">Agent response</div>
+        <div class="prompt-response">Adding a confetti burst on level complete in your brand orange and navy. Engagement
+          studies show celebratory micro-interactions lift replay rates by 18–23%. The animation is GPU-accelerated so
+          it won't drop frames on older phones in the field.</div>
+      </div>
+
+      <div class="prompt-row">
+        <div class="prompt-row-label">State mutations</div>
+        <div class="state-diff"><span class="key">creative.celebrationEnabled</span>: <span class="del">false</span> →
+          <span class="add">true</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>Fallback when nothing matches</h3>
+    <div class="prompt-card">
+      <div class="prompt-row">
+        <div class="prompt-row-label">Triggered when</div>
+        <p style="font-size: 14px; margin: 0;">User prompt contains no recognised keywords from the four scripted
+          scenarios.</p>
+      </div>
+      <div class="prompt-row">
+        <div class="prompt-row-label">Agent response</div>
+        <div class="prompt-response">I'd love to help with that. Could you tell me a bit more about what you want to
+          change? I can adjust copy and urgency, tweak the game difficulty, align the visuals to your industry, or add
+          interaction polish like confetti on win.</div>
+      </div>
+      <p style="font-size: 13px; color: var(--ink-500); margin: 0;">No state mutations. This response gracefully
+        recovers and hints at what the agent <em>can</em> do without lying.</p>
+    </div>
+
+    <!-- 4. STREAMING -->
+    <h2 id="streaming">4. Faking the streaming animation</h2>
+    <p>Real LLM APIs stream tokens (small chunks of text, usually 2–5 characters at a time) over a network connection.
+      We mimic this with a <code>setInterval</code> that reveals the response one word at a time at a randomised pace,
+      plus a blinking cursor at the cursor head.</p>
+
+    <p>Tuning:</p>
+    <ul>
+      <li><strong>First-character delay:</strong> 240ms (the "thinking" pause). Long enough to feel like work is
+        happening, short enough not to drag.</li>
+      <li><strong>Inter-word delay:</strong> randomised between 30ms and 80ms. Even pacing reads as fake; varied pacing
+        reads as natural.</li>
+      <li><strong>Punctuation pause:</strong> extra 120ms after <code>.</code>, <code>,</code>, <code>—</code>, and
+        <code>?</code>. This is the move that makes it feel genuinely "thoughtful."
+      </li>
+      <li><strong>State mutations fire at the end</strong>, not while streaming. The phone preview updates after the
+        agent finishes speaking — like the user reading first, then watching it happen.</li>
+    </ul>
+
+    <p>A 75-word response with these settings finishes in roughly 3.0–3.4 seconds, which is the sweet spot for "feels
+      like AI" without making the audience wait.</p>
+
+    <!-- 5. STATE -->
+    <h2 id="state">5. State additions</h2>
+    <p>Add an <code>agent</code> slice to the <code>DemoContext</code> state shape (defined in
+      <code>Documentation/STATE.md</code>):
+    </p>
+
+    <pre><code><span class="com">// inside initialState</span>
+agent: {
+  messages: [],         <span class="com">// Array&lt;{ id, role: 'user'|'agent', text, complete }&gt;</span>
+  isStreaming: <span class="kw">false</span>,
+  inputValue: <span class="str">''</span>,
+},</code></pre>
+
+    <p>Two new reducer actions:</p>
+
+    <pre><code><span class="kw">case</span> <span class="str">'AGENT_SUBMIT'</span>: {
+  <span class="kw">const</span> userMsg = { id: Date.now(), role: <span class="str">'user'</span>, text: action.text, complete: <span class="kw">true</span> };
+  <span class="kw">const</span> agentMsg = { id: Date.now() + 1, role: <span class="str">'agent'</span>, text: <span class="str">''</span>, complete: <span class="kw">false</span> };
+  <span class="kw">return</span> {
+    ...state,
+    agent: {
+      ...state.agent,
+      messages: [...state.agent.messages, userMsg, agentMsg],
+      isStreaming: <span class="kw">true</span>,
+      inputValue: <span class="str">''</span>,
+    },
+  };
+}
+
+<span class="kw">case</span> <span class="str">'AGENT_STREAM_UPDATE'</span>:
+  <span class="kw">return</span> {
+    ...state,
+    agent: {
+      ...state.agent,
+      messages: state.agent.messages.map(m =&gt;
+        m.id === action.id ? { ...m, text: action.text, complete: action.complete } : m
+      ),
+      isStreaming: !action.complete,
+    },
+  };</code></pre>
+
+    <p>Apply state mutations (CTA text, color, difficulty, etc.) by reusing the existing <code>UPDATE_CREATIVE</code>
+      and <code>UPDATE_BRAND</code> actions — no new action types required for those.</p>
+
+    <!-- 6. FILES -->
+    <h2 id="files">6. File changes</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Action</th>
+            <th>What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>src/data/agentScripts.js</code></td>
+            <td><span class="file-action new">New</span></td>
+            <td>Exports the four scripted prompts as a data structure. Each has triggers, response text, and a list of
+              state mutations to dispatch.</td>
+          </tr>
+          <tr>
+            <td><code>src/hooks/useStreamedResponse.js</code></td>
+            <td><span class="file-action new">New</span></td>
+            <td>Returns <code>{ streamedText, isStreaming, startStream }</code>. Handles the word-by-word reveal and
+              punctuation pauses.</td>
+          </tr>
+          <tr>
+            <td><code>src/components/agent/AgentPanel.jsx</code></td>
+            <td><span class="file-action new">New</span></td>
+            <td>The bottom drawer UI: header with Sparkles icon, message list, input field with submit button.</td>
+          </tr>
+          <tr>
+            <td><code>src/components/agent/AgentMessage.jsx</code></td>
+            <td><span class="file-action new">New</span></td>
+            <td>Single message bubble. Different styling for user vs agent. Renders the blinking cursor for incomplete
+              agent messages.</td>
+          </tr>
+          <tr>
+            <td><code>src/context/DemoContext.jsx</code></td>
+            <td><span class="file-action modify">Modify</span></td>
+            <td>Add <code>agent</code> slice to <code>initialState</code>; add <code>AGENT_SUBMIT</code> and
+              <code>AGENT_STREAM_UPDATE</code> reducer cases.
+            </td>
+          </tr>
+          <tr>
+            <td><code>src/screens/Builder.jsx</code></td>
+            <td><span class="file-action modify">Modify</span></td>
+            <td>Render <code>&lt;AgentPanel /&gt;</code> below the phone preview in the centre column. Scale the phone
+              frame to 85%.</td>
+          </tr>
+          <tr>
+            <td><code>Documentation/SCREENS.md</code></td>
+            <td><span class="file-action modify">Modify</span></td>
+            <td>Add an "Agent panel" subsection to Scene 3 with the layout, message anatomy, and the prompt → response →
+              mutation contract.</td>
+          </tr>
+          <tr>
+            <td><code>Documentation/STATE.md</code></td>
+            <td><span class="file-action modify">Modify</span></td>
+            <td>Add the <code>agent</code> slice to the documented state shape and the two new reducer actions to the
+              action table.</td>
+          </tr>
+          <tr>
+            <td><code>Documentation/DEMO_SCRIPT.md</code></td>
+            <td><span class="file-action modify">Modify</span></td>
+            <td>Update Scene 3 voiceover and interactions to include the agent. Scene 3 grows from 10s to 15s; total
+              runtime ~75s.</td>
+          </tr>
+          <tr>
+            <td><code>CLAUDE.md</code></td>
+            <td><span class="file-action modify">Modify</span></td>
+            <td>Remove "No Anthropic API / AI agent" from out-of-scope list. Replace with "The Builder Agent is
+              scripted; no live API calls. See <code>Documentation/AGENT.md</code>."</td>
+          </tr>
+          <tr>
+            <td><code>Documentation/AGENT.md</code></td>
+            <td><span class="file-action new">New</span></td>
+            <td>Permanent companion doc — the scripts, the streaming hook, the placement rules, and a note about how to
+              switch to a serverless proxy after the presentation.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Net total: 5 new files, 6 modified. Zero new dependencies — Framer Motion handles the panel slide-in, Lucide
+      provides the <code>Sparkles</code> icon.</p>
+
+    <!-- 7. SCRIPTS MODULE -->
+    <h2 id="scripts-module">7. The <code>agentScripts.js</code> module</h2>
+    <p>The data structure that drives the agent's behaviour. Keep this in a flat file (not in state) so it's easy to
+      edit during rehearsal.</p>
+
+    <pre><code><span class="com">// src/data/agentScripts.js</span>
+
+<span class="kw">export const</span> <span class="ty">AGENT_SCRIPTS</span> = [
+  {
+    id: <span class="str">'urgency'</span>,
+    triggers: [<span class="str">'urgent'</span>, <span class="str">'urgency'</span>, <span class="str">'now'</span>, <span class="str">'today'</span>, <span class="str">'limited'</span>, <span class="str">'hurry'</span>],
+    response:
+      <span class="str">"Urgency drives action — let me try a few things. I'm adding a "</span> +
+      <span class="str">"time-limited hook to your call-to-action and warming the accent "</span> +
+      <span class="str">"toward a more action-oriented orange. This combination lifts clicks "</span> +
+      <span class="str">"by roughly 18% on similar trades campaigns. Want me to also enable "</span> +
+      <span class="str">"a countdown badge in the top corner?"</span>,
+    mutations: [
+      { type: <span class="str">'UPDATE_CREATIVE'</span>, field: <span class="str">'ctaText'</span>, value: <span class="str">'Get 3 free quotes — today only'</span> },
+      { type: <span class="str">'UPDATE_BRAND'</span>, field: <span class="str">'primaryColor'</span>, value: <span class="str">'#FF4500'</span> },
+    ],
+  },
+  {
+    id: <span class="str">'speed'</span>,
+    triggers: [<span class="str">'faster'</span>, <span class="str">'speed'</span>, <span class="str">'quick'</span>, <span class="str">'fast'</span>, <span class="str">'harder'</span>, <span class="str">'challenge'</span>],
+    response:
+      <span class="str">"Bumping fall speed from 1.0× to 1.4× — that puts you in our "</span> +
+      <span class="str">"\"challenging\" difficulty band, where completion rates peak around "</span> +
+      <span class="str">"76% across trades verticals. The mechanic stays winnable but feels "</span> +
+      <span class="str">"more skill-based. Switching difficulty to Hard."</span>,
+    mutations: [
+      { type: <span class="str">'UPDATE_CREATIVE'</span>, field: <span class="str">'difficulty'</span>, value: <span class="str">'hard'</span> },
+    ],
+  },
+  <span class="com">// ... two more scripts: 'on-brand' and 'confetti'</span>
+];
+
+<span class="kw">export const</span> <span class="ty">FALLBACK</span> = {
+  response:
+    <span class="str">"I'd love to help with that. Could you tell me a bit more about "</span> +
+    <span class="str">"what you want to change? I can adjust copy and urgency, tweak the "</span> +
+    <span class="str">"game difficulty, align the visuals to your industry, or add "</span> +
+    <span class="str">"interaction polish like confetti on win."</span>,
+  mutations: [],
+};
+
+<span class="kw">export function</span> <span class="fn">matchScript</span>(userText) {
+  <span class="kw">const</span> lower = userText.toLowerCase();
+  <span class="kw">for</span> (<span class="kw">const</span> script <span class="kw">of</span> AGENT_SCRIPTS) {
+    <span class="kw">if</span> (script.triggers.some(t =&gt; lower.includes(t))) {
+      <span class="kw">return</span> script;
+    }
+  }
+  <span class="kw">return</span> FALLBACK;
+}</code></pre>
+
+    <!-- 8. HOOK -->
+    <h2 id="hook">8. The <code>useStreamedResponse</code> hook</h2>
+    <pre><code><span class="com">// src/hooks/useStreamedResponse.js</span>
+<span class="kw">import</span> { useState, useRef, useCallback } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">const</span> WORD_DELAY_MIN = 30;
+<span class="kw">const</span> WORD_DELAY_MAX = 80;
+<span class="kw">const</span> PUNCT_BONUS = 120;
+<span class="kw">const</span> FIRST_DELAY = 240;
+<span class="kw">const</span> PUNCT = [<span class="str">'.'</span>, <span class="str">','</span>, <span class="str">'—'</span>, <span class="str">'?'</span>, <span class="str">':'</span>, <span class="str">';'</span>];
+
+<span class="kw">export function</span> <span class="fn">useStreamedResponse</span>() {
+  <span class="kw">const</span> [text, setText] = <span class="fn">useState</span>(<span class="str">''</span>);
+  <span class="kw">const</span> [isStreaming, setIsStreaming] = <span class="fn">useState</span>(<span class="kw">false</span>);
+  <span class="kw">const</span> timersRef = <span class="fn">useRef</span>([]);
+
+  <span class="kw">const</span> stream = <span class="fn">useCallback</span>((fullText, onComplete) =&gt; {
+    <span class="kw">const</span> words = fullText.split(<span class="str">' '</span>);
+    setText(<span class="str">''</span>);
+    setIsStreaming(<span class="kw">true</span>);
+    <span class="kw">let</span> elapsed = FIRST_DELAY;
+
+    words.forEach((word, i) =&gt; {
+      <span class="kw">const</span> t = <span class="fn">setTimeout</span>(() =&gt; {
+        setText(prev =&gt; (prev ? prev + <span class="str">' '</span> : <span class="str">''</span>) + word);
+        <span class="kw">if</span> (i === words.length - 1) {
+          setIsStreaming(<span class="kw">false</span>);
+          onComplete?.();
+        }
+      }, elapsed);
+      timersRef.current.push(t);
+
+      <span class="kw">const</span> base = WORD_DELAY_MIN + Math.random() * (WORD_DELAY_MAX - WORD_DELAY_MIN);
+      <span class="kw">const</span> punctBonus = PUNCT.some(p =&gt; word.endsWith(p)) ? PUNCT_BONUS : 0;
+      elapsed += base + punctBonus;
+    });
+  }, []);
+
+  <span class="kw">const</span> cancel = <span class="fn">useCallback</span>(() =&gt; {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
+    setIsStreaming(<span class="kw">false</span>);
+  }, []);
+
+  <span class="kw">return</span> { text, isStreaming, stream, cancel };
+}</code></pre>
+
+    <p>The <code>cancel</code> function is important — if the user submits a new prompt while the agent is still
+      streaming, cancel the in-flight stream before starting the next one. Otherwise the timers race and text comes out
+      interleaved.</p>
+
+    <!-- 9. COMPONENT -->
+    <h2 id="component">9. The <code>AgentPanel</code> component</h2>
+    <p>The component is mostly UI; the logic lives in the hook and the scripts module. Sketch:</p>
+
+    <pre><code><span class="com">// src/components/agent/AgentPanel.jsx</span>
+<span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>;
+<span class="kw">import</span> { Sparkles, ArrowUp } <span class="kw">from</span> <span class="str">'lucide-react'</span>;
+<span class="kw">import</span> { useDemo } <span class="kw">from</span> <span class="str">'@/context/DemoContext'</span>;
+<span class="kw">import</span> { matchScript } <span class="kw">from</span> <span class="str">'@/data/agentScripts'</span>;
+<span class="kw">import</span> { useStreamedResponse } <span class="kw">from</span> <span class="str">'@/hooks/useStreamedResponse'</span>;
+<span class="kw">import</span> AgentMessage <span class="kw">from</span> <span class="str">'./AgentMessage'</span>;
+
+<span class="kw">export default function</span> <span class="fn">AgentPanel</span>() {
+  <span class="kw">const</span> { state, dispatch } = <span class="fn">useDemo</span>();
+  <span class="kw">const</span> [input, setInput] = <span class="fn">useState</span>(<span class="str">''</span>);
+  <span class="kw">const</span> { text, isStreaming, stream, cancel } = <span class="fn">useStreamedResponse</span>();
+
+  <span class="kw">const</span> <span class="fn">handleSubmit</span> = () =&gt; {
+    <span class="kw">if</span> (!input.trim() || isStreaming) <span class="kw">return</span>;
+    <span class="fn">cancel</span>();
+    <span class="kw">const</span> script = <span class="fn">matchScript</span>(input);
+    dispatch({ type: <span class="str">'AGENT_SUBMIT'</span>, text: input });
+
+    <span class="fn">stream</span>(script.response, () =&gt; {
+      script.mutations.forEach(m =&gt; dispatch(m));
+    });
+    setInput(<span class="str">''</span>);
+  };
+
+  <span class="kw">return</span> (
+    &lt;<span class="ty">div</span> className=<span class="str">"agent-panel ..."</span>&gt;
+      &lt;<span class="ty">header</span>&gt;
+        &lt;<span class="ty">Sparkles</span> /&gt;
+        &lt;<span class="ty">h3</span>&gt;Builder Agent&lt;/<span class="ty">h3</span>&gt;
+        &lt;<span class="ty">span</span>&gt;Sonnet 4.7&lt;/<span class="ty">span</span>&gt;
+      &lt;/<span class="ty">header</span>&gt;
+
+      &lt;<span class="ty">ul</span> className=<span class="str">"messages"</span>&gt;
+        {state.agent.messages.map(m =&gt; (
+          &lt;<span class="ty">AgentMessage</span> key={m.id} message={m} liveText={isStreaming && !m.complete ? text : null} /&gt;
+        ))}
+      &lt;/<span class="ty">ul</span>&gt;
+
+      &lt;<span class="ty">div</span> className=<span class="str">"input-row"</span>&gt;
+        &lt;<span class="ty">input</span>
+          value={input}
+          onChange={e =&gt; setInput(e.target.value)}
+          onKeyDown={e =&gt; e.key === <span class="str">'Enter'</span> && <span class="fn">handleSubmit</span>()}
+          placeholder=<span class="str">"Ask the builder agent…"</span>
+          disabled={isStreaming}
+        /&gt;
+        &lt;<span class="ty">button</span> onClick={handleSubmit} disabled={isStreaming || !input.trim()}&gt;
+          &lt;<span class="ty">ArrowUp</span> /&gt;
+        &lt;/<span class="ty">button</span>&gt;
+      &lt;/<span class="ty">div</span>&gt;
+    &lt;/<span class="ty">div</span>&gt;
+  );
+}</code></pre>
+
+    <p>Styling-wise, use the cream/cobalt design system. User messages get <code>bg-blue-50</code>, agent messages get
+      <code>bg-cream-200</code>. The header has the Lucide <code>Sparkles</code> icon in a small Cobalt/Teal gradient
+      square (the only place a gradient is allowed in product UI — it telegraphs "AI").
+    </p>
+
+    <!-- 10. DEMO SCRIPT -->
+    <h2 id="demo">10. Updated demo script (Scene 3)</h2>
+    <p>The agent replaces the manual CTA-typing in Scene 3. Net time impact: +5 seconds (Scene 3 grows from 10s to 15s,
+      total runtime 75s).</p>
+
+    <div class="table-wrap" style="margin-bottom: 24px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Beat</th>
+            <th>Action</th>
+            <th>Voiceover</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0:35</td>
+            <td>User lands on Builder, agent panel visible at bottom</td>
+            <td>"She could edit by hand — but she'd rather just describe what she wants."</td>
+          </tr>
+          <tr>
+            <td>0:37</td>
+            <td>User clicks agent input, types: <em>"make the CTA feel more urgent"</em></td>
+            <td>"Make the CTA feel more urgent."</td>
+          </tr>
+          <tr>
+            <td>0:41</td>
+            <td>Agent streams response (3.2s)</td>
+            <td>Pause for emphasis while the agent "thinks" and responds.</td>
+          </tr>
+          <tr>
+            <td>0:44</td>
+            <td>Phone preview updates: CTA changes, color warms</td>
+            <td>"The CTA tightens. The accent warms. All in one prompt."</td>
+          </tr>
+          <tr>
+            <td>0:48</td>
+            <td>User clicks Publish</td>
+            <td>"She publishes."</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-warn">
+      <p><strong>Rehearsal note:</strong> the presenter must type the prompt slowly enough that the audience can read
+        it, but the agent's response is the moment that earns applause. Don't talk over the streaming response — let the
+        audience read it.</p>
+    </div>
+
+    <!-- 11. CHECKLIST -->
+    <h2 id="checklist">11. Implementation checklist</h2>
+    <ol class="check-list">
+      <li><span class="check-box"></span><span><strong>Stage the new files</strong> — create empty placeholders for
+          <code>agentScripts.js</code>, <code>useStreamedResponse.js</code>, <code>AgentPanel.jsx</code>,
+          <code>AgentMessage.jsx</code>.</span></li>
+      <li><span class="check-box"></span><span><strong>Implement <code>agentScripts.js</code></strong> with all four
+          scripts plus the fallback and the <code>matchScript</code> function.</span></li>
+      <li><span class="check-box"></span><span><strong>Implement <code>useStreamedResponse</code></strong> hook. Test in
+          isolation: <code>const { text, stream } = useStreamedResponse(); stream("Test...");</code> in a scratch
+          component.</span></li>
+      <li><span class="check-box"></span><span><strong>Update <code>DemoContext</code></strong> with the agent slice and
+          the two new reducer actions.</span></li>
+      <li><span class="check-box"></span><span><strong>Build <code>AgentMessage.jsx</code></strong> — bubble component,
+          two variants, blinking cursor.</span></li>
+      <li><span class="check-box"></span><span><strong>Build <code>AgentPanel.jsx</code></strong> — wire up the hook,
+          the scripts, and the dispatcher.</span></li>
+      <li><span class="check-box"></span><span><strong>Mount in <code>Builder.jsx</code></strong> — agent panel below
+          phone, scale phone to 85%.</span></li>
+      <li><span class="check-box"></span><span><strong>Test each prompt manually</strong> — type each of the 4 triggers,
+          confirm response streams correctly and state mutations fire.</span></li>
+      <li><span class="check-box"></span><span><strong>Test the fallback</strong> — type "what's the meaning of life"
+          and confirm graceful response, no state changes.</span></li>
+      <li><span class="check-box"></span><span><strong>Test cancel</strong> — submit a prompt, then submit another
+          mid-stream. Confirm no interleaved text.</span></li>
+      <li><span class="check-box"></span><span><strong>Update <code>SCREENS.md</code></strong> and <code>STATE.md</code>
+          and <code>DEMO_SCRIPT.md</code> and <code>CLAUDE.md</code> with the changes.</span></li>
+      <li><span class="check-box"></span><span><strong>Write <code>Documentation/AGENT.md</code></strong> as the
+          permanent reference.</span></li>
+      <li><span class="check-box"></span><span><strong>Honour <code>prefers-reduced-motion</code></strong> — if set,
+          render the full response instantly instead of streaming.</span></li>
+      <li><span class="check-box"></span><span><strong>Rehearse</strong> — three full run-throughs with the agent,
+          timed. Adjust word delays if total time is &gt; 80s.</span></li>
+    </ol>
+
+    <hr class="divider">
+    <p style="text-align: center; color: var(--ink-500); font-size: 13px;">PlayAd Studios · INFS2030 Digital Business ·
+      Group 12 · Semester 1 2026</p>
+
+  </div>
+</body>
+
+</html>

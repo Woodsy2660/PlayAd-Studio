@@ -1,391 +1,442 @@
-# SCREENS.md — Screen-by-Screen Implementation Specs
+# SCREENS.md — Five-Scene Demo Specs
 
-## Route Map
+Each scene is a single React route, a single component file in `src/screens/`, and a single state transition. Layouts here are normative — match them.
 
-| Route | Screen | Component | File |
-|-------|--------|-----------|------|
-| `/` | Landing | Landing | screens/Landing.jsx |
-| `/onboarding/welcome` | Welcome Carousel | Welcome | screens/Welcome.jsx |
-| `/onboarding/business` | Business Info | BusinessInfo | screens/BusinessInfo.jsx |
-| `/onboarding/marketing` | Marketing Info | MarketingInfo | screens/MarketingInfo.jsx |
-| `/onboarding/operations` | Operations | Operations | screens/Operations.jsx |
-| `/editor` | Main Editor | Editor | screens/Editor.jsx |
+All colour, spacing, radii, and type tokens reference `DESIGN_SYSTEM.md`. State references `STATE.md`.
 
 ---
 
-## Screen 1: Landing (`/`)
+## Scene 0 — Welcome + Login (decorative auth)
 
-**File:** `src/screens/Landing.jsx`
+Two full-bleed screens that open the demo **before** `/templates`. They sit **outside** `<AppShell>` — no sidebar, no topbar. Pure theatre: no auth check, no backend, no `ProtectedRoute`; every later route stays directly reachable by URL. Full mockup in `Documentation/AUTH_FLOW_MOCKUP.html`.
 
-**Purpose:** First impression. Communicate the product in 5 seconds, get the user to click "Get Started."
+**`/welcome`** — centred splash over `cream-100` with soft radial gradients (Cobalt from top, Teal from bottom) and four decorative brand-hued `Sparkles` at 50% opacity. `playad-logo.png` (96px) + "PlayAd Studios" wordmark, a 56px Display headline, a one-line sub, a Cobalt **"Let's create"** button → `/login`, and a "Sign in to your workspace" text link.
 
-**Layout:** Full viewport height and width. Dark background. All content vertically and horizontally centered.
+**`/login`** — centred card (max-width 440px, `cream-50`, `shadow-warm-xl`, radius `xl`): `playad-logo.png` (44px) + wordmark, "Welcome back, Sarah" (H3), pre-filled email + password (password has a working show/hide `Eye` toggle), a pre-checked "Keep me signed in", "Forgot password?" link, a full-width Cobalt **"Sign in"** button → `/templates`, and a "Start free trial" footer link. **Credentials are pre-filled so the presenter never types.**
 
-**Background:** Animated gradient using the `landing-bg` CSS class defined in DESIGN_SYSTEM.md. Subtle slow-moving gradient between navy shades.
-
-**Content (centered column, max-w-lg, text-center):**
-
-1. **Brand name** — Two `<span>` elements side by side:
-   - "PlayAd" in amber (#E8A838), DM Sans bold, 48px
-   - " Studio" in white, DM Sans bold, 48px
-2. **Tagline** — "Self-serve playable ads for every brand" in white, 20px, font-normal, mt-4
-3. **CTA Button** — "Get Started" amber button, mt-10, large size (h-12, px-10, text-lg)
-   - `onClick`: navigate to `/onboarding/welcome`
-4. **Helper text** — "No coding required. Build your first ad in minutes." in #9CA3AF, text-sm, mt-6
-
-**Interactions:**
-- CTA button: `hover:scale-[1.02] hover:brightness-110 active:scale-[0.98] transition-all`
-- Page enter: Framer Motion fade-in from below (y: 20 → 0, opacity: 0 → 1, duration 0.5s)
-
-**No data written to context on this screen.**
+Both screens fade/slide in on mount and honour `prefers-reduced-motion`.
 
 ---
 
-## Screen 2: Welcome Carousel (`/onboarding/welcome`)
+## Common chrome (scenes 1–5)
 
-**File:** `src/screens/Welcome.jsx`
+Every scene except the modal in Scene 4 sits inside `<AppShell>`, which provides:
 
-**Purpose:** Quick 3-slide product tour. Build excitement before forms.
+- **Left sidebar** (240px wide, `cream-200` background, `cream-300` right border):
+  - PlayAd Studios logo + wordmark (top)
+  - Nav: Templates, Builder, Analytics, Campaigns, Audiences (Lucide icons, 16px stroke 1.75)
+  - The current scene's route is the active nav item (Cobalt left rail + `blue-50` bg + `blue-600` text)
+- **Top bar** (56px tall, `cream-100` bg, hairline `cream-300` bottom border):
+  - Breadcrumb left (`Templates › Stack › Trades`)
+  - Right: "Save status" pill (mint dot + "All changes saved") · avatar with initials "SM" (Sarah Mason)
 
-**Layout:** Light gray bg (#EEF0F4), full viewport. Centered white card (max-w-2xl, rounded-xl, p-10, shadow-sm). "Skip" link positioned top-right inside the card.
+The shell does NOT change between scenes. Only the main canvas area swaps.
 
-**State:** `const [currentSlide, setCurrentSlide] = useState(0)`
+---
 
-**Slide Data:**
-```js
-const slides = [
-  {
-    icon: "MousePointerClick",  // lucide icon name
-    heading: "Drag. Drop. Play.",
-    body: "Choose from game templates — catch, quiz, spin-to-win — and customise with your brand in minutes."
-  },
-  {
-    icon: "Globe",
-    heading: "One click, every channel",
-    body: "Push your playable ad to partner apps, websites, and social networks with built-in targeting."
-  },
-  {
-    icon: "BarChart3",
-    heading: "Real-time analytics",
-    body: "See completion rates, play time, CTR, and conversions — metrics static ads can't offer."
-  }
-]
+## Scene 1 — Template Gallery (`/templates`)
+
+**Goal:** show that PlayAd has a library of mechanics and verticals, picked in seconds.
+
+**Layout** (main canvas):
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ H1: Choose a template                                       │
+│ Body: Start with a proven mechanic, customise to your brand │
+├─────────────────────────────────────────────────────────────┤
+│ Mechanic filter chips: [All] [Stack✓] [Match] [Spin] [...]  │
+│ Vertical filter chips: [All] [Trades✓] [Hospitality] [...]  │
+├─────────────────────────────────────────────────────────────┤
+│ Grid, 3 columns, gap 24px:                                  │
+│ ┌──────────┐ ┌──────────┐ ┌──────────┐                      │
+│ │ Stack —  │ │ Stack —  │ │ Stack —  │                      │
+│ │ Bricks   │ │ Bakery   │ │ Burger   │                      │
+│ │ [thumb]  │ │ [thumb]  │ │ [thumb]  │                      │
+│ │ Mason &  │ │ Maison   │ │ Stack    │                      │
+│ │ Co.      │ │ Crumb    │ │ Burger   │                      │
+│ │ ✓ Select │ │ Select   │ │ Select   │                      │
+│ └──────────┘ └──────────┘ └──────────┘                      │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-**Slide Content (centered within card):**
-- Icon: Lucide icon, 64x64px, teal color, centered, mb-6
-- Heading: navy, 28px, font-bold, text-center, mb-3
-- Body: #6B7280, 16px, text-center, max-w-md, mx-auto, leading-relaxed
+**Template card anatomy** (each, 280×360px):
+- Top: thumbnail (240×180, `radius-md`, fills with a static image of the corresponding Stitch mockup — pre-rendered PNG screenshot from `/public/assets/thumbs/`)
+- Padding 16px
+- Eyebrow: mechanic name ("STACK") in 11px Eyebrow style, `ink-500`
+- H4: template name ("Bricks", "Bakery Tier", "Burger Stack")
+- Body sm: case study name in `ink-700` ("Mason & Co. Bricklayers")
+- Bottom: Select button (full width, secondary variant by default)
+- On hover: `--shadow-md`, translateY(-2px), 160ms
+- Selected state: 2px `blue-500` border (replaces the 1px `cream-300`), Cobalt check icon in top-right corner, button switches to primary
 
-**Dot Indicators:** 3 circles below the body text, centered, mt-8, gap-2
-- Active: w-2.5 h-2.5 rounded-full bg-amber
-- Inactive: w-2.5 h-2.5 rounded-full bg-gray-300
+**State writes:**
+- On Select click → `dispatch({ type: 'SELECT_TEMPLATE', template: 'stack-bricks', vertical: 'trades' })`
+- Then `navigate('/brand')` after a 200ms delay (lets the selection state animate first)
 
-**Bottom Bar (inside card, flex justify-between, mt-8):**
-- Left: empty (or "Back" if not on first slide)
-- Right: "Next" amber button. On slide 3, text changes to "Let's Build →"
+**Animations:**
+- Mount: stagger cards in with `delay: i * 0.06`, `y: 12 → 0`, opacity `0 → 1`, duration 240ms, ease-out
+- Card hover: 160ms ease-out
+- Select → next route: 200ms hold, then exit fade
 
-**Skip Link:** Absolute positioned top-right of card. "Skip" text in text-text-muted, text-sm. Navigates to `/onboarding/business`.
-
-**Slide Transitions:** Framer Motion AnimatePresence with horizontal slide. Direction tracked: forward slides move content left, backward moves right.
-
-**Navigation:**
-- "Next" on slides 0-1: increment currentSlide
-- "Next" on slide 2 ("Let's Build"): navigate to `/onboarding/business`
-- "Skip": navigate to `/onboarding/business`
-
-**No data written to context on this screen.**
+**Demo path:** user lands here → cards animate in → user clicks "Bricks" card → it gets selected → auto-navigates to `/brand`.
 
 ---
 
-## Screen 3: Business Info (`/onboarding/business`)
+## Scene 2 — Brand Kit (`/brand`)
 
-**File:** `src/screens/BusinessInfo.jsx`
+**Goal:** show brand customisation flowing live into the phone preview.
 
-**Uses:** `OnboardingShell` wrapper component.
+**Layout** (two columns, 60/40 split, 32px gap):
 
-### OnboardingShell Component
+```
+┌──────────────────────────────┬──────────────────────┐
+│ H1: Set up your brand kit    │                      │
+│ Body: Upload once, apply     │   [Phone frame]      │
+│ everywhere                   │   ┌──────────────┐   │
+│                              │   │              │   │
+│ FIELD: Business name         │   │  Mason & Co  │   │
+│ [Mason & Co. Bricklayers   ] │   │  brick stack │   │
+│                              │   │   playable   │   │
+│ FIELD: Logo                  │   │              │   │
+│ [Upload zone — drag or       │   │  iframe of   │   │
+│  click. Shows preview after  │   │  mason-      │   │
+│  upload]                     │   │  bricks.html │   │
+│                              │   │              │   │
+│ FIELD: Primary colour        │   └──────────────┘   │
+│ [#FF6B1A ●] [colour picker]  │                      │
+│                              │  Preview updates as  │
+│ FIELD: Secondary colour      │  you edit ↑          │
+│ [#0D1B3D ●] [colour picker]  │                      │
+│                              │                      │
+│ [Continue →] (primary)       │                      │
+└──────────────────────────────┴──────────────────────┘
+```
 
-**File:** `src/components/layout/OnboardingShell.jsx`
+**Field anatomy:**
+- 13px label, weight 500, `ink-700`, 6px above input
+- Input height 36px, `radius-md`, 1px `cream-400` border, white bg
+- Focus: `border-color: blue-500`, `box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.32)`
+- Logo upload zone: dashed `cream-400` border, 120px tall, drag-and-drop icon centred. **For the demo**, clicking it instantly fills with the Mason logo (`/public/assets/mason-logo.svg`) — no real file dialog. This is a presentation, not a real product.
+- Colour picker: 32×32 swatch + 14px hex value next to it; clicking either opens an inline 8-colour palette popover
 
-Shared wrapper for screens 3-5. Props: `currentStep` (1, 2, or 3), `title` (card heading), `onBack` (function or null), `onNext` (function), `nextLabel` (string, default "Next"), `nextDisabled` (boolean).
+**State writes:**
+- Each input update → `dispatch({ type: 'UPDATE_BRAND', field, value })` (debounced 100ms)
+- Continue button → `navigate('/builder')`
+
+**Phone preview behaviour (the wow moment):**
+- The phone frame on the right is `<PhonePreview />`
+- Inside the frame, an iframe loads `/stitch/mason-bricks.html?primary=FF6B1A&secondary=0D1B3D&logo=...&name=...`
+- The Stitch HTML reads those URL params and applies them via CSS custom props on its root
+- When the user changes the primary colour in the form, the parent re-keys the iframe with the new params → it reloads instantly with the new branding
+- For smoothness, debounce the iframe src update by 150ms so dragging a colour picker doesn't thrash it
+
+**Animations:**
+- Mount: form slides in from left (`x: -16 → 0`, 320ms), phone slides in from right (`x: 16 → 0`, 320ms, delay 80ms)
+- Each form field: stagger fade-in, `delay: i * 0.05`
+- Colour change: phone iframe smooth cross-fade (240ms opacity dip during re-key)
+
+**Demo path:** user lands here with empty fields → logo zone clicked → Mason logo populates → primary colour clicked → orange selected → secondary clicked → navy selected → phone rebrands live for each → Continue clicked.
+
+---
+
+## Scene 3 — Builder Workspace (`/builder`)
+
+**Goal:** show the three-pane editor and live copy editing.
+
+**Layout** (three columns: 240px / flex / 320px):
+
+```
+┌──────────────┬─────────────────────────┬──────────────────┐
+│ ASSETS       │                         │ PROPERTIES       │
+│              │      [Phone preview     │                  │
+│ [Layers]     │       loaded with       │ Section: Game    │
+│ ▸ Main Frame │       Mason brand]      │ Difficulty:      │
+│   ✓ Brick    │                         │ [Easy] [Med✓]    │
+│   Game       │   The phone is the      │ [Hard]           │
+│   Content    │   SAME iframe as        │                  │
+│   Header     │   Scene 2, persisting   │ Section: Copy    │
+│   Text       │   the brand kit         │                  │
+│   CTA Button │                         │ Headline:        │
+│              │   Header overlays the   │ [Mason & Co...]  │
+│ [Templates]  │   phone bezel show:     │                  │
+│ [Assets]     │   "Stack_Burger_Pro"    │ CTA Text:        │
+│   tabs       │   "All changes saved"   │ [Get 3 free    ] │
+│              │                         │ [quotes        ] │
+│              │                         │                  │
+│              │                         │ Section: Theme   │
+│              │                         │ Color Palette:   │
+│              │                         │ [● ● ● ●]        │
+│              │                         │                  │
+│              │                         │ [Publish ▶]      │
+│              │                         │   (primary,      │
+│              │                         │    full width)   │
+└──────────────┴─────────────────────────┴──────────────────┘
+```
+
+The three-pane workspace matches the Stitch mockups the team has already shown (Bondi Grind, Maison Crumb, Stack Burger). Reuse the visual layout exactly.
+
+**Centre canvas:**
+- Background `cream-100` with a 16px dotted grid in `cream-300` at 40% opacity
+- Phone frame centred, scale 0.85 so it fits the viewport
+- Above the phone: a small floating toolbar with 4 icons (move, frame, hand, text) — purely decorative for the demo
+
+**Left panel (Layers):**
+- Tab toggle at top: `Layers` (active) | `Templates` | `Assets`
+- Tree view of layers, Mason brick game has: Main Frame > Brick Game Content (active, highlighted Cobalt), Header Text, CTA Button
+- Lucide icons inline: `Layers`, `Image`, `Type`, `Square`
+
+**Right panel (Properties):**
+- Sections divided by `cream-300` hairlines
+- **Game Difficulty:** 3 segmented buttons; "Medium" active (Cobalt fill, white text); the others are ghost buttons
+- **Copy section** (the one that drives the demo):
+  - Headline input prefilled "Mason & Co. Bricklayers"
+  - CTA Text textarea (2 lines tall) prefilled empty; user types "Get 3 free quotes"
+  - Each keystroke → `dispatch({ type: 'UPDATE_CREATIVE', field: 'ctaText', value })`
+  - The phone iframe re-keys with the new CTA via URL param (`?cta=Get+3+free+quotes`)
+- **Color Palette:** 4 round swatches showing the Mason orange + navy + 2 neutrals; first is selected (3px Cobalt ring)
+- **Publish button** at the bottom: full-width primary, 38px tall (`btn-lg`), Lucide `Send` icon, label "Publish"
+
+**State writes:**
+- Difficulty toggle → `UPDATE_CREATIVE`
+- CTA edit → `UPDATE_CREATIVE` (debounce 100ms)
+- Publish button → opens the `<PublishModal />`, does NOT navigate. The modal is rendered inline on top of the builder route. See Scene 4.
+
+**Animations:**
+- Mount: three panels slide in (left from left, right from right, centre fades + scales from 0.96)
+- Phone update on CTA change: same 240ms cross-fade as Scene 2
+
+**Demo path:** user lands here (brand kit already applied) → user prompts the Builder Agent (below the phone) or edits copy by hand → phone updates live → user clicks Publish.
+
+### Builder Agent panel (scripted)
+
+A persistent chat drawer occupies the bottom of the centre column, beneath the phone preview (phone scales to `0.7` to make room). It looks like a real AI assistant; under the hood it is keyword-matching + a faked streaming reveal with **zero network calls**. Full spec in `Documentation/AGENT.md`.
+
+- **Header:** Lucide `Sparkles` in a small Cobalt→Teal gradient square (the only gradient allowed in product UI — it telegraphs "AI"), "Builder Agent" label, "Sonnet 4.7" tag right.
+- **Messages:** user bubbles right (`blue-50` / `blue-700`), agent bubbles left (`cream-200` / `ink-900`). The streaming agent message shows a blinking Cobalt cursor until complete.
+- **Empty state:** one-tap suggestion chips ("Make the CTA feel more urgent", …) that submit on click.
+- **Input row:** text field + Cobalt send button (`ArrowUp`). Disabled while streaming.
+- **Behaviour:** on submit → `AGENT_SUBMIT` (adds the user message + an empty agent message) → response streams word-by-word (~3.2s, first word at 240ms, punctuation pauses) → on completion `AGENT_STREAM_UPDATE` persists the final text and the script's `mutations` dispatch into `creative`/`brand`, flowing live into the phone. Four scripts (urgency, speed, on-brand, confetti) + a graceful fallback.
+- **Reduced motion:** the response renders instantly instead of streaming.
+
+---
+
+## Scene 4 — Publish Modal (`/builder` with modal overlay)
+
+**Goal:** show distribution moat — one-click to 4 networks.
+
+**Layout** (modal centered, 560px wide, on top of dimmed builder):
+
+```
+┌────────────────────────────────────────────────────┐
+│ Publish to ad networks                       [✕]   │
+│ Choose where to deploy this playable               │
+├────────────────────────────────────────────────────┤
+│ ┌──────────────────────────────────────────────┐   │
+│ │ [Meta logo] Meta                    [Toggle] │   │
+│ │             Facebook · Instagram             │   │
+│ │             Connected · act_1234567890       │   │
+│ └──────────────────────────────────────────────┘   │
+│ ┌──────────────────────────────────────────────┐   │
+│ │ [Google logo] Google Ads            [Toggle] │   │
+│ │               Search · Display · YouTube     │   │
+│ │               Connected · 234-567-8901       │   │
+│ └──────────────────────────────────────────────┘   │
+│ ┌──────────────────────────────────────────────┐   │
+│ │ [TikTok logo] TikTok for Business   [Toggle] │   │
+│ │               In-feed · Spark Ads            │   │
+│ │               Not connected                  │   │
+│ └──────────────────────────────────────────────┘   │
+│ ┌──────────────────────────────────────────────┐   │
+│ │ [Unity logo] Unity Ads              [Toggle] │   │
+│ │              Mobile gaming inventory         │   │
+│ │              Not connected                   │   │
+│ └──────────────────────────────────────────────┘   │
+├────────────────────────────────────────────────────┤
+│ Daily budget: $50                                  │
+│ Run until: 14 days from now                        │
+├────────────────────────────────────────────────────┤
+│              [Cancel] [Publish to 2 networks ▶]    │
+└────────────────────────────────────────────────────┘
+```
+
+**Modal anatomy:**
+- 560px wide, `radius-lg`, `--shadow-xl`, `cream-50` background
+- Header: 24px padding, H3 title + 12px subtitle below + close button top-right (32×32 ghost button)
+- Backdrop: `rgba(23, 22, 20, 0.4)` with `backdrop-filter: blur(4px)`
+- Click backdrop or close button → dismiss (returns to Builder)
+
+**Network row anatomy** (each, ~80px tall):
+- Padding 14px, border 1px `cream-300`, `radius-md`, 12px gap to next row
+- 40×40 logo square left (Meta blue, Google white-with-G, TikTok black, Unity black — actual brand colours, simplified SVG)
+- Centre: name (15px / 500), placement subtitle (12px / `ink-500`), connection status (12px / `ink-500` if connected, `amber-700` if not)
+- Right: toggle switch (36×20px, Cobalt when on)
+- Default state on mount: Meta ON, Google OFF, TikTok OFF, Unity OFF — user toggles Google ON during the demo
+
+**Footer:**
+- Budget + duration on the left (presentational only, not editable for the demo)
+- Cancel (ghost) + Publish primary button on the right
+- Publish button label dynamically reflects count: "Publish to 1 network", "Publish to 2 networks", etc.
+
+**State writes:**
+- Toggle → `dispatch({ type: 'TOGGLE_NETWORK', network: 'google' })`
+- Publish → close modal, set `distribution.publishedAt = Date.now()`, `navigate('/analytics')` after a 400ms success animation
+
+**Success animation (between Publish click and navigation):**
+- All enabled rows briefly pulse Cobalt (300ms)
+- A mint checkmark draws on top of each pulsed row
+- 400ms total, then modal exits (scale 1 → 0.96, opacity 1 → 0, 240ms)
+- Navigate to `/analytics`
+
+**Animations:**
+- Modal enter: backdrop fade + modal scale 0.96 → 1, opacity 0 → 1, 240ms ease-out
+- Modal exit: reverse, 240ms ease-in
+- Toggle switch: 160ms standard transition
+- Row pulse on publish: keyframe `border-color cream-300 → blue-500 → cream-300`
+
+**Demo path:** Publish modal opens → Meta already on → user toggles Google on → button label updates to "Publish to 2 networks" → user clicks Publish → success animation plays → analytics page.
+
+---
+
+## Scene 5 — Analytics Dashboard (`/analytics`)
+
+**Goal:** close the loop. Show "ad-tech-grade analytics" USP in action.
 
 **Layout:**
-- Light gray bg, full viewport, flex column, items-center, pt-10
-- ProgressBar component at top
-- White card below (max-w-xl, rounded-xl, p-8, shadow-sm, mt-8)
-- Card heading: `title` prop, navy, 24px, font-bold, mb-6
-- Card children: `{children}` (the form fields)
-- Bottom bar below card content: flex justify-between, mt-8
-  - Left: "Back" ghost button (hidden if onBack is null)
-  - Right: amber button with `nextLabel` text
 
-### ProgressBar Component
-
-**File:** `src/components/onboarding/ProgressBar.jsx`
-
-Props: `currentStep` (1, 2, or 3)
-
-Three steps with labels: "Business Info", "Marketing Info", "Operations"
-
-Layout: flex items-center justify-center gap-0. Each step is a circle + label column, connected by horizontal lines.
-
-For each step (1-3):
-- Circle: numbered (1, 2, 3). Completed steps show a Check icon (lucide) instead of the number.
-  - Completed: bg-teal text-white
-  - Active: bg-amber text-navy
-  - Upcoming: bg-gray-200 text-gray-400
-- Label below circle: step name
-  - Active: text-navy font-bold text-xs
-  - Other: text-text-faint text-xs
-- Connecting line between circles:
-  - Completed: bg-teal h-0.5
-  - Other: bg-gray-200 h-0.5
-
-### Business Info Form Fields
-
-**Local state:** form fields initialized from ProjectContext (so Back navigation preserves data).
-
-```js
-const [form, setForm] = useState({
-  businessName: context.businessName || "",
-  industry: context.industry || "",
-  primaryColor: context.primaryColor || "#E8A838",
-  secondaryColor: context.secondaryColor || "#2A7B88",
-  tagline: context.tagline || "",
-  logoFile: context.logoFile || null,
-})
+```
+┌─────────────────────────────────────────────────────────────┐
+│ TOAST (top-right, dismissible):                             │
+│ [✓] Mason & Co. brick stack is live across 2 networks      │
+├─────────────────────────────────────────────────────────────┤
+│ H1: Campaign performance                                    │
+│ Body: Mason & Co. Bricklayers · Brick Stack · Live          │
+│                                                             │
+│ Date range pill: [Last 24 hours ▾]                          │
+├─────────────────────────────────────────────────────────────┤
+│ KPI strip — 4 cards, equal width, 8px gap:                  │
+│ ┌──────────┬──────────┬──────────┬──────────┐               │
+│ │ IMPRES.  │ COMPLET. │ CTR      │ COST/CLK │               │
+│ │ 12,847   │ 78.4%    │ 12.4%    │ $0.42    │               │
+│ │ ↑ +3.2%  │ vs 15%   │ vs 0.1%  │ ↓ 18%    │               │
+│ │ sparkline│ video    │ banner   │ vs avg   │               │
+│ └──────────┴──────────┴──────────┴──────────┘               │
+├─────────────────────────────────────────────────────────────┤
+│ Main chart (320px tall):                                    │
+│ Engagement over time — line chart, Cobalt primary series    │
+│ X axis: 24 hours · Y axis: engagement %                     │
+├─────────────────────────────────────────────────────────────┤
+│ Two-up grid:                                                │
+│ ┌─────────────────────┬─────────────────────┐               │
+│ │ Distribution by net │ Funnel              │               │
+│ │ [bar chart]         │ Saw → Played → Clk  │               │
+│ │ Meta: 8,201 imp     │ → Quote requested   │               │
+│ │ Google: 4,646 imp   │                     │               │
+│ └─────────────────────┴─────────────────────┘               │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-**Fields (rendered inside OnboardingShell children):**
+**The animation that sells it:**
+- On mount, all KPI numbers start at 0
+- Use `useCountUp` hook to animate each to its final value over 1.6 seconds, ease-out
+- Stagger by 120ms between KPIs: Impressions starts at 0ms, Completion at 120ms, CTR at 240ms, Cost at 360ms
+- Use `Intl.NumberFormat` for thousands separators, `toFixed(1)` for percentages, `toFixed(2)` for dollars
+- The line chart draws in over 800ms (`stroke-dasharray` trick)
+- The funnel bars grow from left over 1.2s, staggered
 
-1. **Business Name** — `<label>` + text input. Required.
-2. **Industry** — `<label>` + `<select>` dropdown.
-   Options: "Select your industry" (disabled default), "Retail", "Food & Beverage", "Fitness", "Education", "Tech", "Finance", "Services", "Other"
-3. **Brand Colors** — `<label>` "Brand Colors" then a flex row with:
-   - Two color input circles: `<input type="color">` styled as 40x40px circles (rounded-full, border, cursor-pointer)
-   - Each has a text input beside it showing the hex value (w-24, font-mono, text-sm)
-   - Labels: "Primary" and "Secondary" in text-xs text-text-muted above each pair
-4. **Tagline** — `<label>` + text input. Optional.
-   Helper text below: "Used in your ad copy" in text-xs text-text-muted mt-1
-5. **Logo Upload** — `<label>` + FileUpload component.
+**KPI card anatomy:**
+- 24px padding, `radius-lg`, `cream-50` bg, `--shadow-sm` + hairline border
+- Eyebrow (12px Eyebrow style, `ink-500`): "IMPRESSIONS"
+- Big number (32px / 600 / Inter, tabular-nums): "12,847"
+- Comparison line (12px / `mint-600` for positive, `danger` for negative): "↑ +3.2% vs video benchmark"
+- Tiny sparkline (60×20 SVG, `blue-500` stroke 1.5px) bottom-right
 
-**FileUpload Component:**
-**File:** `src/components/onboarding/FileUpload.jsx`
+**Toast:**
+- Top-right of viewport, 12px above content
+- 320px wide, `cream-50` bg, `--shadow-lg`, `radius-md`, 14px padding
+- Mint checkmark icon left, message text, dismiss × right
+- Auto-dismiss after 4 seconds
+- Slide in from top (`y: -16 → 0`, opacity), 240ms ease-out
 
-A drop zone `<div>` with dashed teal border. Shows Upload icon + "Upload your logo" + accepted formats text. Handles click (hidden file input) and drag-and-drop. On file select, reads to base64 via FileReader and calls `onChange(base64String)`. If a file is already loaded, shows the filename with a small "Remove" button.
+**Hardcoded final values:**
 
-**"Next" handler:** Validate that businessName and industry are filled. Dispatch `SET_BUSINESS_INFO` action with form data to ProjectContext. Navigate to `/onboarding/marketing`.
+```js
+const METRICS = {
+  impressions: 12847,
+  completionRate: 78.4,
+  ctr: 12.4,
+  costPerClick: 0.42,
+  metaImpressions: 8201,
+  googleImpressions: 4646,
+  funnel: { saw: 12847, played: 10076, clicked: 1593, quoted: 287 }
+};
+```
 
-**"Back" handler:** Navigate to `/onboarding/welcome`.
+These are aspirational-but-realistic numbers chosen to make the USP land: 78% completion vs. 15% video benchmark; 12% CTR vs. 0.1% banner benchmark.
+
+**State reads:**
+- `brand.name` (for the title: "Mason & Co. Bricklayers")
+- `creative.template` (for the breadcrumb)
+- `distribution.networks` (to filter the per-network bar chart; if Unity is off, don't show it)
+- `distribution.publishedAt` (to display "Live for 2 minutes" — calculate dynamically against `Date.now()`)
+
+**State writes:** none. This is the terminal scene.
+
+**Demo path:** user lands here from publish success → toast slides in → KPIs animate from 0 → chart draws → presenter pauses for 5 seconds while audience absorbs.
 
 ---
 
-## Screen 4: Marketing Info (`/onboarding/marketing`)
+## Phone preview component (reused in Scenes 2 and 3)
 
-**File:** `src/screens/MarketingInfo.jsx`
+`<PhonePreview brandData={brand} creative={creative} />` renders:
 
-**Uses:** OnboardingShell with `currentStep={2}`, title "Define your campaign"
+1. iPhone-style frame SVG (380×780 viewBox, scaled to fit container)
+2. Inside the screen area, an iframe pointing at:
+   ```
+   /stitch/mason-bricks.html
+     ?primary=FF6B1A
+     &secondary=0D1B3D
+     &logo=/assets/mason-logo.svg
+     &name=Mason%20%26%20Co.%20Bricklayers
+     &cta=Get%203%20free%20quotes
+   ```
+3. The Stitch HTML reads `URLSearchParams` on load and applies via CSS variables on `:root`
 
-**Local state:**
-```js
-const [form, setForm] = useState({
-  campaignGoal: context.campaignGoal || "",
-  targetAudience: context.targetAudience || "",
-  monthlyBudget: context.monthlyBudget || "",
-  currentChannels: context.currentChannels || [],
-})
-```
+To prevent flicker when props change rapidly, debounce the iframe src update by 150ms and use opacity 0.6 → 1 during the swap.
 
-**Fields:**
-
-1. **Campaign Goal** — `<label>` + PillSelector component (single-select mode).
-
-**PillSelector Component:**
-**File:** `src/components/onboarding/PillSelector.jsx`
-Props: `options` (string[]), `selected` (string or string[]), `onChange`, `multiple` (boolean, default false)
-
-Renders a flex-wrap row of pill buttons. Click toggles selection.
-- Default: white bg, gray border, text-text-body
-- Selected: bg-amber, text-navy, border-amber, font-bold
-If `multiple` is false, selecting one deselects the previous.
-
-Options for campaign goal: ["Brand Awareness", "Drive Sales", "App Installs", "Lead Generation", "Engagement"]
-
-2. **Target Audience** — text input. Placeholder: "e.g. 18-35 year olds interested in fitness"
-3. **Monthly Ad Budget** — `<select>` dropdown. Options: "Select budget range" (disabled), "$0 – $1,000", "$1,000 – $5,000", "$5,000 – $20,000", "$20,000 – $50,000", "$50,000+"
-4. **Current Ad Channels** — Checkbox group. Each option is a flex row: styled checkbox + label text.
-   Options: "Google Ads", "Meta (Facebook / Instagram)", "TikTok", "LinkedIn", "None / Just starting out"
-   Checkbox accent color: teal.
-
-**"Next" handler:** Validate campaignGoal is selected. Dispatch `SET_MARKETING_INFO`. Navigate to `/onboarding/operations`.
-
-**"Back" handler:** Navigate to `/onboarding/business`.
+**Fallback:** if iframe fails to load within 2 seconds, swap to `<img src="/assets/thumbs/mason-bricks-fallback.png" />`. Never a white box mid-demo.
 
 ---
 
-## Screen 5: Operations (`/onboarding/operations`)
-
-**File:** `src/screens/Operations.jsx`
-
-**Uses:** OnboardingShell with `currentStep={3}`, title "Set your ad preferences", nextLabel "Launch Editor"
-
-**Local state:**
-```js
-const [form, setForm] = useState({
-  gameType: context.gameType || "",
-  rewardType: context.rewardType || "",
-  deployChannels: context.deployChannels || [],
-})
-```
-
-**Fields:**
-
-1. **Preferred Game Type** — CardSelector component (single-select grid).
-
-**CardSelector Component:**
-**File:** `src/components/onboarding/CardSelector.jsx`
-Props: `options` (array of { id, icon, label, description }), `selected` (string), `onChange`
-
-Renders a 2-column grid (on desktop). Each card is clickable.
-- Default: white bg, border-border, rounded-xl, p-4, hover:shadow-md
-- Selected: border-teal border-2, bg-teal-light, scale-[1.02]
-
-Card content: teal lucide icon (32px) at top, bold navy label below, muted one-line description.
-
-Options:
-```js
-[
-  { id: "catch", icon: "Hand", label: "Catch", description: "Players catch falling items" },
-  { id: "quiz", icon: "HelpCircle", label: "Quiz", description: "Answer brand trivia questions" },
-  { id: "spin", icon: "RotateCw", label: "Spin to Win", description: "Spin a prize wheel" },
-  { id: "match", icon: "Copy", label: "Match", description: "Match pairs to reveal rewards" },
-  { id: "runner", icon: "Zap", label: "Runner", description: "Dodge obstacles, collect items" },
-]
-```
-
-2. **Ad Reward Type** — PillSelector (single-select). Options: ["Discount Code", "Free Trial", "Entry to Win", "None"]
-
-3. **Deployment Channels** — Checkbox group. Options: ["Mobile Apps", "Websites", "Social Media Ads", "Email Campaigns"]
-
-**"Launch Editor" handler:** Validate gameType is selected. Dispatch `SET_OPERATIONS_INFO`. Navigate to `/editor`.
-
-**"Back" handler:** Navigate to `/onboarding/marketing`.
-
----
-
-## Screen 6: Main Editor (`/editor`)
-
-**File:** `src/screens/Editor.jsx`
-
-**Protected:** Wrap in ProtectedRoute that checks `context.businessName` exists. If not, redirect to `/onboarding/business`.
-
-**Layout:** Full viewport, flex column, overflow hidden (no page scroll).
-- Row 1: Navbar (h-14, fixed height)
-- Row 2: 3-column flex layout filling remaining height (flex-1, overflow hidden)
+## Routing (`src/App.jsx`)
 
 ```jsx
-<div className="h-screen flex flex-col overflow-hidden">
-  <Navbar />
-  <div className="flex flex-1 overflow-hidden">
-    <TemplatePanel />
-    <PreviewPanel />
-    <AgentPanel />
-  </div>
-</div>
+<DemoProvider>
+  <BrowserRouter>
+    <Routes>
+      <Route path="/" element={<Navigate to="/templates" />} />
+      <Route element={<AppShell />}>
+        <Route path="/templates" element={<TemplateGallery />} />
+        <Route path="/brand" element={<BrandKit />} />
+        <Route path="/builder" element={<Builder />} />
+        <Route path="/analytics" element={<Analytics />} />
+      </Route>
+    </Routes>
+  </BrowserRouter>
+</DemoProvider>
 ```
 
-### Navbar Component
-**File:** `src/components/editor/Navbar.jsx`
+The PublishModal is rendered conditionally inside `<Builder />`, not as a route. This avoids the URL-mid-modal awkwardness.
 
-- bg-navy, h-14, flex items-center justify-between, px-6
-- Left: logo ("PlayAd" amber + "Studio" white), text-xl font-bold, gap-1
-- Center: project name from context (context.businessName + " Ad Campaign"), white, text-sm
-- Right: "Export" amber button (py-2 px-5 text-sm rounded-lg). For prototype this button can show an alert: "Export coming soon!"
+No `<ProtectedRoute>`. Every route is directly accessible. If the presenter jumps to `/analytics` cold, the page should render fine using the default state in `DemoContext`.
 
-### TemplatePanel Component
-**File:** `src/components/editor/TemplatePanel.jsx`
+---
 
-- w-72 (288px), bg-page, border-r border-border, flex flex-col, overflow-y-auto, p-4
+## Out-of-band: thumbnails for Scene 1 cards
 
-**Section 1 — Templates:**
-- Heading: "Templates" text-sm font-bold text-navy uppercase tracking-wider mb-3
-- Search input: full width, h-9, text-sm, rounded-lg, border, placeholder "Search templates..."
-- Template grid below (grid grid-cols-2 gap-3 mt-4):
-  - Each card: bg-white, rounded-lg, border, p-3, cursor-pointer, text-center
-  - Card content: teal lucide icon (28px, centered), label below (text-xs font-medium text-navy mt-2)
-  - Selected: border-teal border-2, bg-teal-light
-  - Templates: same 5 game types from Operations screen. Pre-select the one chosen during onboarding.
-  - onClick: update local `selectedTemplate` state → updates PreviewPanel
+Generate 240×180 PNG thumbnails of the Stitch HTMLs and place at:
+- `/public/assets/thumbs/mason-bricks.png`
+- `/public/assets/thumbs/maison-crumb.png`
+- `/public/assets/thumbs/stack-burger.png`
 
-**Section 2 — Customise (always visible below templates):**
-- Divider: border-t border-border mt-4 pt-4
-- Heading: "Customise" text-sm font-bold text-navy uppercase tracking-wider mb-3
-- Fields (compact, stacked):
-  - "Reward Text" — text input, text-sm, h-9. Default from context.rewardType or "Get 20% off!"
-  - "CTA Button Text" — text input, text-sm, h-9. Default "Claim Now"
-  - "Show brand logo" — flex row: label + toggle switch (right-aligned)
-- These values should be stored in local state and passed to PreviewPanel via props or a shared editor state.
-
-### PreviewPanel Component
-**File:** `src/components/editor/PreviewPanel.jsx`
-
-- flex-1, bg-editor-bg, flex items-center justify-center, flex-col, p-6
-
-**Center: PhoneMockup component**
-
-**PhoneMockup Component:**
-**File:** `src/components/editor/PhoneMockup.jsx`
-
-Props: `template`, `primaryColor`, `secondaryColor`, `rewardText`, `ctaText`, `showLogo`, `businessName`, `logoFile`
-
-Renders a phone-shaped frame (w-[280px] h-[520px]) with:
-- Outer frame: bg-navy, rounded-[32px], p-2.5, shadow-xl
-- Notch: centered at top, w-20 h-4 bg-navy-light rounded-full
-- Inner screen: bg-white, rounded-[26px], overflow-hidden, flex flex-col
-
-Inside the screen (top to bottom):
-1. **Header bar:** bg set to `primaryColor`, h-12, flex items-center justify-center
-   - If showLogo and logoFile exist: show the logo image (h-6, object-contain)
-   - Else: show businessName in white, text-sm, font-bold
-2. **Game area:** flex-1, bg set to `secondaryColor` with 10% opacity, flex items-center justify-center
-   - Show a centered icon representing the template type (large, 64px, primaryColor)
-   - Below icon: template name ("Catch Game", "Quiz Time", etc.) in primaryColor, text-lg, font-bold
-   - This is the static placeholder — just an icon + label representing the game type
-3. **Reward banner:** bg-white, p-3, text-center
-   - Reward text: text-sm, font-medium, text-navy
-4. **CTA button:** mx-4, mb-4, bg set to `primaryColor`, rounded-lg, py-2.5, text-center
-   - CTA text in white, font-bold, text-sm
-
-**Below PhoneMockup:**
-- Two toggle pills: "Mobile" / "Banner" (mt-4)
-- For prototype: these can just be visual — no layout change needed. Or "Banner" could squish the mockup to 320x100px banner dimensions as a stretch goal.
-
-### AgentPanel Component
-**File:** `src/components/editor/AgentPanel.jsx`
-
-- w-80 (320px), bg-white, border-l border-border, flex flex-col
-
-**Header:** h-14, px-4, flex items-center justify-between, border-b border-border
-- Left: flex row — Sparkles icon (lucide, teal, 20px) + "PlayAd Studio Agent" text-sm font-bold text-navy, gap-2
-- Right: "Clear" text button (text-xs text-text-muted hover:text-text-body). onClick: clear chat history in useChat hook.
-
-**Chat Area:** flex-1, overflow-y-auto, p-4, flex flex-col gap-3
-- Scrolls to bottom on new message (useEffect with ref)
-- Messages rendered from `messages` array (from useChat hook)
-- Agent messages: left-aligned bubble (see DESIGN_SYSTEM.md chat bubble specs)
-- User messages: right-aligned bubble
-- Loading state: show a typing indicator (three animated dots in an agent bubble)
-
-**Input Bar:** border-t border-border, p-3, flex gap-2
-- Text input: flex-1, h-10, text-sm, rounded-lg, border, placeholder "Ask me anything..."
-- Send button: teal, w-10 h-10, rounded-lg, SendHorizonal icon (lucide, white, 18px)
-- onClick and Enter key: call `sendMessage(inputValue)` from useChat hook, clear input
-- Disabled while loading (both input and button show reduced opacity)
-
-**Auto-greeting:** On component mount (useEffect with empty deps), if messages array is empty, push an agent greeting message:
-```
-`Hi ${context.businessName}! I've set up a ${context.gameType} template using your brand colors. Want me to suggest some reward copy, or would you like to tweak the design?`
-```
-
-See AI_AGENT.md for full chat logic and API integration.
+Quickest method: open each Stitch HTML in Chrome, devtools mobile 380×740 view, screenshot, crop, resize. Don't burn time generating these programmatically — it's a 5-minute manual task.

@@ -1,26 +1,35 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { ProjectProvider } from "./context/ProjectContext";
-import Landing from "./screens/Landing";
-import Welcome from "./screens/Welcome";
-import BusinessInfo from "./screens/BusinessInfo";
-import MarketingInfo from "./screens/MarketingInfo";
-import Operations from "./screens/Operations";
-import Editor from "./screens/Editor";
-import ProtectedRoute from "./components/layout/ProtectedRoute";
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { DemoProvider } from './context/DemoContext';
+import AppShell from './components/layout/AppShell';
+import Welcome from './screens/Welcome';
+import Login from './screens/Login';
+import TemplateGallery from './screens/TemplateGallery';
+import BrandKit from './screens/BrandKit';
+import Builder from './screens/Builder';
+import Analytics from './screens/Analytics';
 
 export default function App() {
   return (
-    <ProjectProvider>
+    <DemoProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/onboarding/welcome" element={<Welcome />} />
-          <Route path="/onboarding/business" element={<BusinessInfo />} />
-          <Route path="/onboarding/marketing" element={<MarketingInfo />} />
-          <Route path="/onboarding/operations" element={<Operations />} />
-          <Route path="/editor" element={<Editor />} />
+          <Route path="/" element={<Navigate to="/welcome" replace />} />
+
+          {/* Decorative auth — full-bleed, outside the AppShell */}
+          <Route path="/welcome" element={<Welcome />} />
+          <Route path="/login" element={<Login />} />
+
+          {/* App scenes — every route is directly reachable, no auth gating */}
+          <Route element={<AppShell />}>
+            <Route path="/templates" element={<TemplateGallery />} />
+            <Route path="/brand" element={<BrandKit />} />
+            <Route path="/builder" element={<Builder />} />
+            <Route path="/analytics" element={<Analytics />} />
+          </Route>
+
+          <Route path="*" element={<Navigate to="/welcome" replace />} />
         </Routes>
       </BrowserRouter>
-    </ProjectProvider>
+    </DemoProvider>
   );
 }

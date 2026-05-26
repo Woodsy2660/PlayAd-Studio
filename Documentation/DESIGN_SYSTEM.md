@@ -1,329 +1,348 @@
-# DESIGN_SYSTEM.md — PlayAd Studio Design Tokens & Components
+# DESIGN_SYSTEM.md — PlayAd Studios
 
-## Color Palette
+The definitive design rulebook for the demo. Mirrors the master `Design.md` brand spec but trims to what this demo actually uses. Every token here is mapped to a Tailwind utility in `tailwind.config.js`.
 
-All colors are defined as CSS custom properties in `src/index.css` and extended into Tailwind config.
+---
 
-### Brand Colors
-```
---color-navy:          #1A2744    /* Primary dark — headers, navbar, dark sections */
---color-navy-light:    #243352    /* Hover/lighter navy variant */
---color-teal:          #2A7B88    /* Secondary accent — borders, icons, focus rings */
---color-teal-light:    #F0F8FA    /* Teal tint for selected card backgrounds */
---color-amber:         #E8A838    /* CTA, active states, highlights */
---color-amber-hover:   #D49A30    /* Amber darkened for hover */
-```
+## Brand foundations
 
-### Neutrals
-```
---color-bg-page:       #EEF0F4    /* Page background (onboarding screens) */
---color-bg-editor:     #E4E7EC    /* Editor center panel background */
---color-bg-card:       #FFFFFF    /* Card/panel surfaces */
---color-border:        #E0E3E8    /* Default borders */
---color-border-hover:  #C8CCD2    /* Border on hover */
-```
+**Mission.** PlayAd Studios lets any small business build, ship, and measure a playable ad in an afternoon — no game engine, no agency.
 
-### Text
-```
---color-text-primary:  #1A2744    /* Headings, emphasis (same as navy) */
---color-text-body:     #3A3F47    /* Body text */
---color-text-muted:    #6B7280    /* Helper text, placeholders, secondary */
---color-text-faint:    #9CA3AF    /* Disabled, footnotes */
-```
+**Positioning.** Canva-easy authoring + ad-tech-grade analytics. We sell time-to-playable and time-to-insight.
 
-### Semantic
-```
---color-success:       #3DAA5C    /* Positive indicators */
---color-danger:        #E84C3D    /* Errors, destructive actions */
---color-info:          #3B82C8    /* Info badges, links */
-```
+**Personality.** Confident, playful-but-precise, builder-friendly.
 
-### Chat Bubbles
-```
---color-bubble-agent:  #F3F4F6    /* Agent message background */
---color-bubble-user:   #E8A838    /* User message background (amber) */
-```
+**Visual principles** (override individual taste calls):
 
-## CSS Variables Setup
+1. **One accent, many supports.** A screen has exactly one primary action. Cobalt Blue is it. Teal, Mint, and Amber illustrate, categorise, and chart — they never compete for clicks.
+2. **Warm over white.** The brand canvas is cream, not white. Pure white is reserved for input fields and modal interiors.
+3. **Density with air.** Tight tracking on display type, generous section padding around content.
+4. **The cube is the only mark we draw.** Hero illustrations reference the logo language. No new mascots.
+5. **Motion is feedback, not flourish.** Animations under 480 ms; they confirm an action — they never perform.
 
-In `src/index.css`:
-```css
-@import "tailwindcss";
+---
 
-@theme {
-  --color-navy: #1A2744;
-  --color-navy-light: #243352;
-  --color-teal: #2A7B88;
-  --color-teal-light: #F0F8FA;
-  --color-amber: #E8A838;
-  --color-amber-hover: #D49A30;
-  --color-page: #EEF0F4;
-  --color-editor-bg: #E4E7EC;
-  --color-card: #FFFFFF;
-  --color-border: #E0E3E8;
-  --color-border-hover: #C8CCD2;
-  --color-text-primary: #1A2744;
-  --color-text-body: #3A3F47;
-  --color-text-muted: #6B7280;
-  --color-text-faint: #9CA3AF;
-  --color-success: #3DAA5C;
-  --color-danger: #E84C3D;
-  --color-bubble-agent: #F3F4F6;
-  --color-bubble-user: #E8A838;
-  --font-display: 'DM Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-}
+## Colour tokens
 
-body {
-  font-family: 'DM Sans', sans-serif;
-  color: #3A3F47;
-  background: #EEF0F4;
-  margin: 0;
-}
+### Cream ladder (the brand canvas)
 
-* {
-  box-sizing: border-box;
-}
-```
+| Token | Hex | Use |
+|-------|-----|-----|
+| `cream-50` | `#FDFBF6` | Modal interiors, card surfaces |
+| `cream-100` | `#FAF7F0` | **Page canvas — the default background** |
+| `cream-200` | `#F4EFE3` | Nested sections, sidebar, KPI card backgrounds |
+| `cream-300` | `#EBE4D2` | Hairline borders, dividers |
+| `cream-400` | `#D8CFB8` | Heavy borders, disabled chips |
+
+### Ink ladder (warm-dark text, never pure black)
+
+| Token | Hex | Use |
+|-------|-----|-----|
+| `ink-900` | `#171614` | Primary text on cream (16.8:1 contrast — AAA) |
+| `ink-700` | `#3A3833` | Secondary text |
+| `ink-500` | `#6B665C` | Tertiary text, captions, icon defaults |
+| `ink-400` | `#8E8878` | Placeholders, disabled |
+| `ink-300` | `#B5AE9D` | Heavy hairlines |
+
+### Brand accent — Cobalt (the only colour that gets clicked)
+
+| Token | Hex | Use |
+|-------|-----|-----|
+| `blue-50` | `#EEF3FF` | Subtle accent backgrounds (active nav, selected chips) |
+| `blue-100` | `#D7E2FF` | Hover states for accent surfaces |
+| `blue-500` | `#2F6BFF` | **Primary accent — every CTA, focus ring, selected state** |
+| `blue-600` | `#2455D6` | Hover |
+| `blue-700` | `#1B3FA8` | Pressed |
+
+### Supporting brand hues (restricted)
+
+| Token | Hex | Where allowed |
+|-------|-----|---------------|
+| `teal-500` | `#1FB8C7` | Data viz series 2, illustrations |
+| `mint-500` | `#34C28A` | Success states, "live" indicators, positive deltas |
+| `amber-500` | `#F4B740` | Warnings, chart highlights, "moment of note" annotations |
+| `danger` | `#E5484D` | Destructive actions and errors only |
+
+**Iron rule:** never use all four brand hues with equal weight on the same screen. The logo is the only place they coexist.
+
+### Data-viz palette (use in this order, never by hue preference)
+
+1. `#2F6BFF` Cobalt (series 1, always)
+2. `#1FB8C7` Teal
+3. `#F4B740` Amber
+4. `#34C28A` Mint
+5. `#6B665C` Ink-500 (neutral baseline / "Other")
+
+---
 
 ## Typography
 
-| Element | Font | Weight | Size | Color |
-|---------|------|--------|------|-------|
-| Page title (landing) | DM Sans | 700 | 48px | white / navy |
-| Section heading (H1) | DM Sans | 700 | 28px | navy |
-| Card heading (H2) | DM Sans | 700 | 24px | navy |
-| Sub-heading (H3) | DM Sans | 500 | 18px | navy |
-| Body text | DM Sans | 400 | 16px | #3A3F47 |
-| Helper / caption | DM Sans | 400 | 14px | #6B7280 |
-| Small label | DM Sans | 500 | 12px | #6B7280 |
-| Button text | DM Sans | 700 | 16px | navy (on amber bg) |
-| Pill chip text | DM Sans | 500 | 14px | varies |
-| Chat message | DM Sans | 400 | 14px | navy |
-| Data / metrics | JetBrains Mono | 400 | 14px | navy |
+### Font stack
 
-## Spacing Scale
+| Role | Family | Where |
+|------|--------|-------|
+| UI + body | **Inter Variable v4.1** | Everywhere |
+| Display ≥24px | **Inter Display** (auto via `font-optical-sizing: auto`) | Headlines |
+| Monospace | **JetBrains Mono** | Numbers in tables, KPIs, ad-account IDs |
+| Fallback | `ui-sans-serif, system-ui, -apple-system, sans-serif` | Always |
 
-Use Tailwind defaults. Key reference values:
-```
-4px   = p-1, m-1, gap-1
-8px   = p-2, m-2, gap-2
-12px  = p-3, m-3, gap-3
-16px  = p-4, m-4, gap-4
-24px  = p-6, m-6, gap-6
-32px  = p-8, m-8, gap-8
-40px  = p-10, m-10, gap-10
-48px  = p-12, m-12, gap-12
-```
+Load from Google Fonts in `index.html` with `font-display: swap`.
 
-## Border Radius
+### Type scale (1.25 ratio, 16px base)
 
-```
-Buttons, inputs:      8px   → rounded-lg
-Cards, panels:        12px  → rounded-xl
-Pills, tags:          20px  → rounded-2xl (or rounded-full for circles)
-Phone mockup:         32px  → rounded-3xl
-```
+| Role | Size | Line-height | Weight | Tracking | Family |
+|------|------|-------------|--------|----------|--------|
+| Display LG | 60px | 1.05 | 600 | −0.03em | Display |
+| H1 | 44px | 1.1 | 600 | −0.025em | Display |
+| H2 | 32px | 1.15 | 600 | −0.02em | Display |
+| H3 | 24px | 1.25 | 600 | −0.015em | Inter |
+| H4 | 20px | 1.3 | 600 | −0.01em | Inter |
+| Body LG | 18px | 1.55 | 400 | −0.005em | Inter |
+| Body | 16px | 1.55 | 400 | 0 | Inter |
+| Body SM | 14px | 1.5 | 400 | 0 | Inter |
+| UI Label | 13px | 1.4 | 500 | 0.005em | Inter |
+| Caption | 12px | 1.4 | 500 | 0.02em | Inter |
+| Mono | 14px | 1.5 | 450 | 0 | JetBrains Mono |
+| Eyebrow | 12px | 1.2 | 600 | 0.08em UPPERCASE | Inter |
 
-## Shadows
+The negative letter-spacing on display sizes is non-negotiable — it's what makes the brand look premium.
 
-```
-Card shadow:          shadow-sm (0 1px 2px rgba(0,0,0,0.05))
-Card hover:           shadow-md (0 4px 6px rgba(0,0,0,0.07))
-Navbar:               shadow-lg (0 10px 15px rgba(0,0,0,0.1))
-```
+### Mode rules
+
+- **Marketing pages:** Display LG allowed.
+- **Product UI (this demo):** never larger than H2 (32px). Density beats spectacle.
+- **Numbers** (KPI values, prices, IDs): always JetBrains Mono with `font-variant-numeric: tabular-nums`.
 
 ---
 
-## Component Patterns
+## Spacing (4px base)
+
+| Token | Value | Common use |
+|-------|-------|-----------|
+| `space-1` | 4px | Icon-to-text gap |
+| `space-2` | 8px | Element-to-element default |
+| `space-3` | 12px | Component-internal padding |
+| `space-4` | 16px | Component-internal padding |
+| `space-6` | 24px | Card padding, gap between cards |
+| `space-8` | 32px | Section internal padding |
+| `space-12` | 48px | Section vertical padding (product) |
+| `space-16` | 64px | Section vertical padding (marketing) |
+| `space-24` | 96px | Hero vertical padding |
+
+---
+
+## Border radius
+
+| Token | Value | Use |
+|-------|-------|-----|
+| `radius-xs` | 2px | Tags, badges |
+| `radius-sm` | 4px | Small buttons |
+| `radius-md` | 6px | **Default — buttons, inputs, cards** |
+| `radius-lg` | 10px | Large cards, modals |
+| `radius-xl` | 16px | Hero containers |
+| `radius-pill` | 999px | Status chips, avatars |
+
+Default for everything that looks like a control: **6px**. Never go above 10px on controls.
+
+---
+
+## Elevation (layered warm shadows)
+
+```css
+--shadow-xs: 0 1px 1px rgba(23, 22, 20, 0.04);
+--shadow-sm:
+  0 1px 2px rgba(23, 22, 20, 0.06),
+  0 1px 1px rgba(23, 22, 20, 0.04);
+--shadow-md:
+  0 4px 8px rgba(23, 22, 20, 0.05),
+  0 2px 3px rgba(23, 22, 20, 0.04),
+  0 1px 1px rgba(23, 22, 20, 0.04);
+--shadow-lg:
+  0 12px 24px rgba(23, 22, 20, 0.06),
+  0 4px 8px rgba(23, 22, 20, 0.04),
+  0 1px 2px rgba(23, 22, 20, 0.04);
+--shadow-xl:
+  0 24px 48px rgba(23, 22, 20, 0.08),
+  0 8px 16px rgba(23, 22, 20, 0.05);
+--shadow-focus: 0 0 0 3px rgba(47, 107, 255, 0.32);
+```
+
+| Surface | Use |
+|---------|-----|
+| Card on cream | `shadow-sm` + 1px hairline border |
+| Card on white modal | Hairline border only, no shadow |
+| Dropdown / popover | `shadow-lg` |
+| Modal | `shadow-xl` + dimmed backdrop |
+| Input focus | `shadow-focus` |
+| Toast | `shadow-md` |
+
+---
+
+## Components
 
 ### Buttons
 
-**Primary CTA (Amber)**
 ```
-bg-amber  text-navy  font-bold  py-3  px-8  rounded-lg
-hover:bg-amber-hover  transition-all  duration-150
-active:scale-[0.98]
-```
-Height: 48px standard, 52px for final onboarding step ("Launch Editor")
-
-**Secondary / Ghost**
-```
-bg-transparent  text-text-muted  font-medium  py-2  px-4
-hover:text-text-body  transition-colors
+Size sm:   28px height, 10px padding-x, 13px font
+Size md:   36px height, 14px padding-x, 14px font  ← default
+Size lg:   38–44px height, 18px padding-x, 14–15px font
 ```
 
-**Icon Button (send, close)**
-```
-bg-teal  text-white  w-10  h-10  rounded-lg  flex items-center justify-center
-hover:bg-teal/90  transition-colors
-```
+| Variant | Background | Text | Border | Hover |
+|---------|------------|------|--------|-------|
+| Primary | `blue-500` | white | none | `blue-600` |
+| Secondary | `cream-50` | `ink-900` | `cream-400` | `cream-200` bg |
+| Ghost | transparent | `ink-700` | none | `cream-200` bg |
+| Destructive | `danger` | white | none | darker red |
+| Inverse | `ink-900` | `cream-50` | none | `ink-700` |
+
+All buttons: `radius-md`, `font-weight 500`, `transition: all 160ms cubic-bezier(0.2, 0, 0, 1)`, `:active { transform: scale(0.98) }`.
 
 ### Inputs
 
-**Text Input**
-```
-w-full  h-11  px-4  rounded-lg  border  border-border  bg-white
-text-text-body  text-base  placeholder:text-text-faint
-focus:outline-none  focus:border-teal  focus:ring-1  focus:ring-teal/30
-transition-colors
-```
-
-**Dropdown / Select**
-Same styling as text input, with `appearance-none` and a custom chevron icon on the right.
+- 36px height, 10/12 padding, `radius-md`, white background, 1px `cream-400` border
+- Focus: `border-color: blue-500`, `box-shadow: shadow-focus`
+- Error: `border-color: danger`, focus ring in `danger` at 24% opacity
+- Label: 13px / weight 500 / `ink-700`, 6px above input
+- Helper text: 12px / `ink-500`, 4px below
 
 ### Cards
 
-**Standard Card**
-```
-bg-card  rounded-xl  border  border-border  p-6  shadow-sm
-```
+- Background `cream-50`, `radius-lg`, padding `space-6` (24px), `shadow-sm` + inset hairline
+- Interactive cards: `shadow-md` + `translateY(-1px)` on hover, 160ms
 
-**Selectable Card (game types)**
-```
-Default:   bg-card  rounded-xl  border  border-border  p-4  cursor-pointer
-           hover:border-border-hover  hover:shadow-md  transition-all
-Selected:  border-teal  border-2  bg-teal-light  scale-[1.02]
-```
+### Sidebar
 
-### Pills / Chips
+- 240px wide, `cream-200` background, 1px `cream-300` right border
+- 32px nav items, 8px icon-text gap
+- Section labels in Eyebrow style
+- Active item: 2px `blue-500` left rail + `blue-50` background + `blue-600` text
 
-**Single-select pill (campaign goals)**
-```
-Default:   border  border-border  rounded-2xl  px-4  py-2
-           text-sm  font-medium  text-text-body  bg-white  cursor-pointer
-Selected:  bg-amber  text-navy  border-amber  font-bold
-```
+### Top bar (marketing) / App top bar (product)
 
-**Multi-select checkbox row**
-```
-Checkbox:  w-5  h-5  rounded  border-border  accent-teal
-Label:     text-base  text-text-body  ml-3
-```
+- 56px tall (product) or 72px tall (marketing)
+- `cream-100` background, 1px `cream-300` bottom border (appears on scroll for marketing)
+- Logo left, breadcrumb or nav centre, save status + avatar right
 
-### Toggle Switch
+### Modal
 
-```
-Track:     w-11  h-6  rounded-full  bg-border  transition-colors
-Track on:  bg-teal
-Thumb:     w-5  h-5  rounded-full  bg-white  shadow-sm
-           translate-x-0 (off) → translate-x-5 (on)  transition-transform
-```
+- Max-width 560px (forms) or 720px (content), `radius-lg`, `shadow-xl`
+- Backdrop: `rgba(23, 22, 20, 0.4)` with `backdrop-filter: blur(4px)`
+- Padding 32px (or 24px for tighter modals)
+- Title H3 + body 14–16px + footer action row right-aligned
 
-### Chat Bubbles
+### Toast
 
-**Agent message (left-aligned)**
-```
-bg-bubble-agent  rounded-xl  rounded-tl-sm  px-4  py-3
-text-sm  text-navy  max-w-[85%]  self-start
-```
+- 320px wide, `cream-50` bg, `shadow-md`, `radius-md`, 14px padding
+- Top-right of viewport, 24px from edges
+- Mint check icon + message + dismiss × button
+- Auto-dismiss 4s, slide in from top (`y: -16 → 0`)
 
-**User message (right-aligned)**
-```
-bg-bubble-user  rounded-xl  rounded-tr-sm  px-4  py-3
-text-sm  text-navy  max-w-[85%]  self-end
-```
+### Badges / tags
 
-### Progress Bar (Onboarding)
+- 20px height, 0/8 padding, `radius-pill`, 12px / weight 500
+- Each brand hue has paired bg/text:
+  - Mint: bg `#E8F8F1`, text `#1A7D52`
+  - Amber: bg `#FEF5E0`, text `#8B6210`
+  - Cobalt: bg `blue-50`, text `blue-600`
+  - Danger: bg `#FDECEC`, text `danger`
 
-3 steps displayed horizontally with connecting lines.
-
-```
-Step circle:
-  Default:   w-8  h-8  rounded-full  bg-border  text-text-faint  text-sm  font-bold
-  Active:    bg-amber  text-navy
-  Completed: bg-teal  text-white  (with checkmark icon)
-
-Step label:
-  Default:   text-xs  text-text-faint  mt-1
-  Active:    text-xs  text-navy  font-bold  mt-1
-
-Connecting line:
-  Default:   h-0.5  flex-1  bg-border
-  Completed: bg-teal
-```
-
-### Phone Mockup (Preview Panel)
-
-```
-Outer frame:  w-[300px]  h-[560px]  bg-navy  rounded-[32px]  p-3
-              border-4  border-navy-light  shadow-xl
-Notch:        w-24  h-5  bg-navy  rounded-full  mx-auto  -mt-1  relative z-10
-Inner screen: w-full  h-full  bg-white  rounded-[24px]  overflow-hidden
-```
-
-Inside the screen area, render the selected game template preview using the user's brand colors.
-
-### Navbar (Editor)
-
-```
-h-14  bg-navy  flex  items-center  justify-between  px-6  shadow-lg
-Logo:    "PlayAd" text-amber font-bold text-xl + "Studio" text-white font-bold text-xl
-Center:  text-white  text-sm  font-medium  (project name)
-Right:   Amber CTA button "Export" (smaller variant, py-2 px-5)
-```
-
-### File Upload Zone
-
-```
-border-2  border-dashed  border-teal  rounded-xl  h-28
-flex  flex-col  items-center  justify-center  gap-2
-bg-teal-light/50  cursor-pointer
-hover:bg-teal-light  transition-colors
-
-Icon:  Upload icon (lucide), teal, 24px
-Text:  "Upload your logo" text-sm text-teal font-medium
-Sub:   "PNG, JPG, or SVG" text-xs text-text-faint
-```
-
-Drag active state: `border-amber  bg-amber/5`
+Never use saturated brand colour as badge fill.
 
 ---
 
-## Animation Patterns
+## Iconography
 
-### Page Transitions (Framer Motion)
+**Lucide React** (`lucide-react`), stroke-width 1.75, sizes 14/16/20/24.
 
-Wrap route content in `<AnimatePresence mode="wait">` with:
-```jsx
-<motion.div
-  initial={{ opacity: 0, x: 20 }}
-  animate={{ opacity: 1, x: 0 }}
-  exit={{ opacity: 0, x: -20 }}
-  transition={{ duration: 0.25, ease: "easeInOut" }}
->
-```
+- Inline with text: 16px
+- Sidebar nav: 18px
+- Hero / marketing: 24px
+- Default colour: `currentColor` (inherits from text)
+- Decorative: `ink-500`
 
-### Onboarding Carousel
+Don't mix icon libraries. Lucide for everything.
 
-Slides transition with horizontal movement:
-```jsx
-// Direction-aware: slides moving forward go left, backward go right
-initial={{ opacity: 0, x: direction * 100 }}
-animate={{ opacity: 1, x: 0 }}
-exit={{ opacity: 0, x: direction * -100 }}
-transition={{ duration: 0.3 }}
-```
+---
 
-### Micro-interactions (CSS only)
+## Motion
 
-- Button hover: `transition-all duration-150` with scale/color change
-- Card hover: `transition-all duration-200` with shadow increase
-- Input focus: `transition-colors duration-150` with border color change
-- Toggle: `transition-transform duration-200` on thumb position
-
-### Landing Page Background
-
-Subtle animated gradient using CSS keyframes:
 ```css
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
+--duration-instant: 80ms;
+--duration-fast: 160ms;    /* hover, focus, button press */
+--duration-base: 240ms;    /* dropdowns, default transitions */
+--duration-slow: 320ms;    /* modals, route transitions */
+--duration-deliberate: 480ms;  /* hard ceiling for product UI */
 
-.landing-bg {
-  background: linear-gradient(135deg, #1A2744 0%, #243352 30%, #1A2744 60%, #2A3B55 100%);
-  background-size: 300% 300%;
-  animation: gradient-shift 12s ease infinite;
-}
+--ease-out: cubic-bezier(0.2, 0, 0, 1);    /* entering UI */
+--ease-in: cubic-bezier(0.4, 0, 1, 1);     /* exits */
+--ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+--ease-spring: cubic-bezier(0.5, 1.6, 0.4, 1);
 ```
+
+**Rules:**
+- Enter with ease-out, exit with ease-in. Never use linear except for indeterminate progress.
+- Hover transitions: 160ms.
+- Press: `transform: scale(0.98)`, instant.
+- Focus rings appear instantly, no fade.
+- Honour `prefers-reduced-motion: reduce` — collapse all transitions to 0ms.
+
+---
+
+## Tailwind utility mapping
+
+The `tailwind.config.js` in this repo extends Tailwind's defaults so the tokens above are available as utilities:
+
+```html
+<div class="bg-cream-100 text-ink-900 font-sans">
+  <h1 class="font-display text-h1 tracking-tight">Set up your brand kit</h1>
+  <p class="text-ink-500 text-body">Upload once, apply everywhere</p>
+  <button class="bg-blue-500 text-white px-4 h-9 rounded-md hover:bg-blue-600
+                 transition-all duration-fast ease-out">
+    Continue
+  </button>
+</div>
+```
+
+Custom shadow utilities: `shadow-warm-sm`, `shadow-warm-md`, `shadow-warm-lg`, `shadow-warm-xl`, `shadow-focus`.
+Custom duration utilities: `duration-fast`, `duration-base`, `duration-slow`.
+
+---
+
+## Do's and don'ts
+
+**Do**
+- Lead every screen with one primary Cobalt action.
+- Use `cream-100` as the default page background.
+- Use `ink-900` for text on cream — never pure black.
+- Use tabular numerics whenever numbers appear next to other numbers.
+- Honour `prefers-reduced-motion`.
+
+**Don't**
+- Use all four brand colours at equal weight on the same screen.
+- Use pure white as a page background — only for inputs and modal interiors.
+- Show more than one primary button at the same time.
+- Introduce a second sans-serif. Inter is the only family.
+- Use multi-colour gradients across whole sections.
+- Use border-radius > 10px on controls.
+- Animate longer than 480ms in the product.
+- Use ease-in for entering elements — feels laggy.
+- Invent new illustration systems. The cube is the language.
+
+---
+
+## Accessibility ship-gate
+
+Before declaring the demo done, walk this checklist:
+
+- [ ] All body text ≥ 4.5:1 contrast on its background
+- [ ] All interactive UI components ≥ 3:1 against adjacent surfaces
+- [ ] Focus state visible on every interactive element (`shadow-focus`)
+- [ ] No information conveyed by colour alone — pair with icon, label, or pattern
+- [ ] Min tap target 44 × 44 px on touch viewports
+- [ ] `prefers-reduced-motion` honoured
+- [ ] Form inputs have programmatic labels
+- [ ] Modal traps focus and returns it to the trigger on close
+- [ ] Charts have a text alternative
+- [ ] All images have meaningful `alt` (or `alt=""` if decorative)
+- [ ] Keyboard-only walkthrough completes every primary flow

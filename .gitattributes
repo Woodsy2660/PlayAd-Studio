@@ -1,0 +1,24 @@
+# Normalize all text files to LF — prevents CRLF phantom diffs
+# when this repo is edited from a WSL-mounted Windows drive.
+
+* text=auto eol=lf
+
+# Explicit overrides
+*.jsx text eol=lf
+*.js  text eol=lf
+*.ts  text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.md  text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.svg text eol=lf
+
+# Binaries
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.mp4 binary
+*.mov binary

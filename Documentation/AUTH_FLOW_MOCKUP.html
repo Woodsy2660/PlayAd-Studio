@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayAd Studios — Auth Flow Mockup (Welcome + Login)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream-50: #FDFBF6;
+    --cream-100: #FAF7F0;
+    --cream-200: #F4EFE3;
+    --cream-300: #EBE4D2;
+    --cream-400: #D8CFB8;
+    --ink-900: #171614;
+    --ink-700: #3A3833;
+    --ink-500: #6B665C;
+    --ink-400: #8E8878;
+    --ink-300: #B5AE9D;
+    --blue-50: #EEF3FF;
+    --blue-100: #D7E2FF;
+    --blue-500: #2F6BFF;
+    --blue-600: #2455D6;
+    --blue-700: #1B3FA8;
+    --mint-500: #34C28A;
+    --mint-700: #1A7D52;
+    --amber-500: #F4B740;
+    --amber-700: #8B6210;
+    --shadow-sm: 0 1px 2px rgba(23,22,20,0.06), 0 1px 1px rgba(23,22,20,0.04);
+    --shadow-md: 0 4px 8px rgba(23,22,20,0.05), 0 2px 3px rgba(23,22,20,0.04), 0 1px 1px rgba(23,22,20,0.04);
+    --shadow-lg: 0 12px 24px rgba(23,22,20,0.06), 0 4px 8px rgba(23,22,20,0.04), 0 1px 2px rgba(23,22,20,0.04);
+    --shadow-xl: 0 24px 48px rgba(23,22,20,0.08), 0 8px 16px rgba(23,22,20,0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    background: #E8E4D8;
+    color: var(--ink-900);
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    padding: 48px 24px 80px;
+  }
+  .doc { max-width: 1180px; margin: 0 auto; }
+  .doc-head { background: var(--cream-50); border: 1px solid var(--cream-300); border-radius: 12px; padding: 32px 40px; box-shadow: var(--shadow-sm); margin-bottom: 40px; }
+  .eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-500); margin-bottom: 10px; }
+  .doc-head h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 10px; }
+  .doc-head p { font-size: 16px; color: var(--ink-500); max-width: 720px; }
+
+  .flow-strip { display: flex; align-items: center; gap: 0; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--cream-300); flex-wrap: wrap; }
+  .flow-step { background: var(--cream-100); border: 1px solid var(--cream-300); border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 500; color: var(--ink-700); font-family: 'JetBrains Mono', monospace; }
+  .flow-step.new { background: var(--blue-50); border-color: var(--blue-100); color: var(--blue-700); font-weight: 600; }
+  .flow-arrow { color: var(--ink-300); font-size: 11px; margin: 0 8px; }
+
+  .screen-label { margin: 56px 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--cream-300); display: flex; align-items: baseline; justify-content: space-between; }
+  .screen-label-title { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink-900); }
+  .screen-label-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-500); }
+
+  /* Browser chrome */
+  .browser { background: var(--cream-100); border-radius: 12px; box-shadow: var(--shadow-xl); overflow: hidden; border: 1px solid var(--cream-300); margin-bottom: 16px; }
+  .browser-bar { height: 38px; background: var(--cream-200); border-bottom: 1px solid var(--cream-300); display: flex; align-items: center; padding: 0 14px; gap: 8px; }
+  .tl-dots { display: flex; gap: 6px; }
+  .tl-dots span { width: 11px; height: 11px; border-radius: 50%; }
+  .tl-dots span:nth-child(1) { background: #E5484D; }
+  .tl-dots span:nth-child(2) { background: #F4B740; }
+  .tl-dots span:nth-child(3) { background: #34C28A; }
+  .url-bar { flex: 1; background: var(--cream-50); border: 1px solid var(--cream-300); border-radius: 6px; height: 24px; display: flex; align-items: center; padding: 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-500); margin-left: 8px; max-width: 420px; }
+  .url-bar .lock { color: var(--ink-400); margin-right: 6px; font-size: 10px; }
+  .url-bar .host { color: var(--ink-900); }
+
+  /* ────────────────────────── WELCOME SCREEN ────────────────────────── */
+  .welcome {
+    position: relative;
+    height: 680px;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(47, 107, 255, 0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(31, 184, 199, 0.07) 0%, transparent 60%),
+      var(--cream-100);
+    overflow: hidden;
+  }
+  .welcome-stars { position: absolute; inset: 0; pointer-events: none; opacity: 0.6; }
+  .welcome-stars::before, .welcome-stars::after { content: ''; position: absolute; width: 6px; height: 6px; background: var(--cream-400); border-radius: 50%; }
+  .welcome-stars::before { top: 18%; left: 12%; box-shadow: 200px 80px 0 -1px var(--cream-400), 540px 130px 0 -2px var(--cream-400), 880px 60px 0 var(--cream-400), 1020px 220px 0 -1px var(--cream-400); }
+  .welcome-stars::after { bottom: 25%; right: 8%; box-shadow: -180px 50px 0 -1px var(--cream-400), -460px 100px 0 -2px var(--cream-400), -820px 30px 0 var(--cream-400), -960px -60px 0 -1px var(--cream-400); }
+
+  .welcome-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 32px; text-align: center; }
+  .welcome-cube { width: 92px; height: 92px; margin-bottom: 28px; }
+  .welcome-wordmark { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 500; color: var(--ink-700); letter-spacing: -0.01em; margin-bottom: 36px; }
+  .welcome-h1 { font-size: 56px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink-900); margin-bottom: 18px; max-width: 760px; }
+  .welcome-sub { font-size: 19px; color: var(--ink-500); line-height: 1.5; max-width: 540px; margin-bottom: 44px; letter-spacing: -0.005em; }
+
+  .welcome-cta { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 28px; background: var(--blue-500); color: white; font-family: inherit; font-size: 16px; font-weight: 500; border-radius: 8px; border: 0; cursor: pointer; box-shadow: 0 4px 12px rgba(47, 107, 255, 0.24), 0 1px 2px rgba(47, 107, 255, 0.32); letter-spacing: -0.005em; }
+  .welcome-cta svg { width: 18px; height: 18px; transition: transform 200ms; }
+  .welcome-cta:hover { background: var(--blue-600); }
+  .welcome-alt { margin-top: 22px; font-size: 14px; color: var(--ink-500); }
+  .welcome-alt a { color: var(--blue-600); text-decoration: none; font-weight: 500; }
+
+  /* Decorative floating sparkles */
+  .spark { position: absolute; opacity: 0.5; }
+  .spark-1 { top: 22%; left: 18%; color: var(--blue-500); width: 22px; height: 22px; }
+  .spark-2 { top: 30%; right: 16%; color: var(--mint-500); width: 16px; height: 16px; }
+  .spark-3 { bottom: 25%; left: 24%; color: var(--amber-500); width: 18px; height: 18px; }
+  .spark-4 { bottom: 30%; right: 22%; color: #1FB8C7; width: 14px; height: 14px; }
+
+  /* ────────────────────────── LOGIN SCREEN ────────────────────────── */
+  .login {
+    position: relative;
+    height: 680px;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(47, 107, 255, 0.08) 0%, transparent 60%),
+      var(--cream-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 32px;
+  }
+  .login-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--cream-50);
+    border: 1px solid var(--cream-300);
+    border-radius: 14px;
+    padding: 40px;
+    box-shadow: var(--shadow-xl);
+    position: relative;
+    z-index: 2;
+  }
+  .login-cube { width: 44px; height: 44px; margin: 0 auto 12px; display: block; }
+  .login-wordmark { text-align: center; font-size: 13px; font-weight: 500; color: var(--ink-500); margin-bottom: 32px; letter-spacing: -0.005em; }
+  .login-h2 { font-size: 26px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink-900); margin-bottom: 6px; text-align: center; line-height: 1.2; }
+  .login-sub { font-size: 14px; color: var(--ink-500); margin-bottom: 28px; text-align: center; line-height: 1.5; }
+
+  .field { margin-bottom: 16px; }
+  .field-label { display: block; font-size: 13px; font-weight: 500; color: var(--ink-700); margin-bottom: 6px; letter-spacing: -0.005em; }
+  .field-input {
+    width: 100%;
+    height: 42px;
+    background: white;
+    border: 1px solid var(--cream-400);
+    border-radius: 7px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink-900);
+    letter-spacing: -0.005em;
+    display: flex;
+    align-items: center;
+    box-shadow: inset 0 1px 1px rgba(23, 22, 20, 0.03);
+  }
+  .field-input.has-icon { padding-right: 42px; position: relative; }
+  .field-input.password-input { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em; font-size: 14px; }
+  .field-input-wrap { position: relative; }
+  .field-icon-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: transparent; border: 0; cursor: pointer; color: var(--ink-400); display: flex; align-items: center; }
+  .field-help { font-size: 12px; color: var(--ink-500); margin-top: 5px; }
+
+  .row-between { display: flex; align-items: center; justify-content: space-between; margin: 8px 0 24px; }
+  .checkbox-row { display: flex; align-items: center; gap: 8px; }
+  .cbox { width: 16px; height: 16px; border-radius: 4px; background: var(--blue-500); border: 1px solid var(--blue-500); display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0; }
+  .cbox svg { width: 11px; height: 11px; }
+  .row-between label { font-size: 13px; color: var(--ink-700); }
+  .row-between a { font-size: 13px; color: var(--blue-600); text-decoration: none; font-weight: 500; }
+
+  .login-cta { width: 100%; height: 44px; background: var(--blue-500); color: white; font-family: inherit; font-size: 14px; font-weight: 500; border-radius: 7px; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; letter-spacing: -0.005em; box-shadow: 0 1px 2px rgba(47, 107, 255, 0.32); }
+  .login-cta:hover { background: var(--blue-600); }
+
+  .login-foot { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--cream-300); text-align: center; font-size: 13px; color: var(--ink-500); }
+  .login-foot a { color: var(--blue-600); text-decoration: none; font-weight: 500; }
+
+  /* Caption under each mockup */
+  .caption { font-size: 13px; color: var(--ink-500); margin-top: 4px; font-style: italic; padding-left: 4px; }
+  .caption strong { color: var(--ink-700); font-style: normal; font-weight: 500; }
+
+  /* Section content (notes, etc.) */
+  .section { background: var(--cream-50); border: 1px solid var(--cream-300); border-radius: 12px; padding: 32px 40px; margin: 32px 0; box-shadow: var(--shadow-sm); }
+  .section h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--cream-300); }
+  .section h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; color: var(--ink-900); }
+  .section p { font-size: 15px; color: var(--ink-700); margin-bottom: 12px; max-width: 720px; line-height: 1.6; }
+  .section ul { padding-left: 22px; margin-bottom: 12px; }
+  .section li { font-size: 15px; color: var(--ink-700); margin-bottom: 6px; max-width: 720px; }
+  .section code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; background: var(--cream-200); padding: 1px 6px; border-radius: 4px; }
+  .section strong { color: var(--ink-900); font-weight: 600; }
+
+  /* Annotation pills */
+  .annot { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; letter-spacing: 0.01em; }
+  .annot-info { background: var(--blue-50); color: var(--blue-700); border: 1px solid var(--blue-100); }
+  .annot-mint { background: #E8F8F1; color: var(--mint-700); border: 1px solid #C8EBD4; }
+  .annot-amber { background: #FEF5E0; color: var(--amber-700); border: 1px solid #F5DCA8; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; background: white; border-radius: 8px; overflow: hidden; border: 1px solid var(--cream-300); }
+  th { text-align: left; padding: 10px 14px; background: var(--cream-200); color: var(--ink-700); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--cream-300); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--cream-300); color: var(--ink-700); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+
+  pre { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #1A1815; color: #F5F1E6; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 20px; line-height: 1.55; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .kw { color: #FFC85A; }
+  .str { color: #4FE3A6; }
+  .com { color: #908A78; font-style: italic; }
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <!-- Header -->
+  <div class="doc-head">
+    <div class="eyebrow">PlayAd Studios · Auth flow mockup · v1</div>
+    <h1>Welcome &amp; Login screens</h1>
+    <p>Two new scenes that open the demo before the Templates page. Pre-filled credentials so the presenter never types on stage. Adds ~7 seconds to the runtime.</p>
+
+    <div class="flow-strip">
+      <span class="flow-step new">/welcome</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step new">/login</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">/templates</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">/brand</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">/builder</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">/analytics</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ SCREEN 1: WELCOME ═══════════════════════ -->
+  <div class="screen-label">
+    <div class="screen-label-title">Screen 1 — Welcome</div>
+    <div class="screen-label-meta">app.playad.studio/welcome · ~3s on screen</div>
+  </div>
+
+  <div class="browser">
+    <div class="browser-bar">
+      <div class="tl-dots"><span></span><span></span><span></span></div>
+      <div class="url-bar"><span class="lock">🔒</span><span class="host">app.playad.studio</span><span style="color: var(--ink-400);">/welcome</span></div>
+    </div>
+
+    <div class="welcome">
+      <div class="welcome-stars"></div>
+
+      <!-- Floating decorative sparkles -->
+      <svg class="spark spark-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z"/></svg>
+      <svg class="spark spark-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z"/></svg>
+      <svg class="spark spark-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z"/></svg>
+      <svg class="spark spark-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z"/></svg>
+
+      <div class="welcome-content">
+        <!-- PlayAd cube -->
+        <svg class="welcome-cube" viewBox="0 0 32 32" fill="none">
+          <path d="M8 12 L16 8 L16 16 L8 20 Z" fill="#2F6BFF"/>
+          <path d="M16 8 L24 12 L24 20 L16 16 Z" fill="#1FB8C7"/>
+          <path d="M8 20 L16 16 L24 20 L16 24 Z" fill="#34C28A"/>
+          <path d="M12 14 L20 10 L20 18 L12 22 Z" fill="#F4B740" opacity="0.85"/>
+        </svg>
+
+        <div class="welcome-wordmark">PlayAd Studios</div>
+
+        <h1 class="welcome-h1">Welcome to PlayAd Studios</h1>
+        <p class="welcome-sub">Self-serve playable ads for every brand. No code, no agency, no waiting — just drag, drop, and ship.</p>
+
+        <button class="welcome-cta">
+          Let's create
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <div class="welcome-alt">Returning? <a href="#">Sign in to your workspace</a></div>
+      </div>
+    </div>
+  </div>
+  <p class="caption"><strong>What the audience sees:</strong> a clean, branded splash that establishes PlayAd is a real product — not a slide.</p>
+
+  <!-- ═══════════════════════ SCREEN 2: LOGIN ═══════════════════════ -->
+  <div class="screen-label">
+    <div class="screen-label-title">Screen 2 — Login</div>
+    <div class="screen-label-meta">app.playad.studio/login · ~4s on screen</div>
+  </div>
+
+  <div class="browser">
+    <div class="browser-bar">
+      <div class="tl-dots"><span></span><span></span><span></span></div>
+      <div class="url-bar"><span class="lock">🔒</span><span class="host">app.playad.studio</span><span style="color: var(--ink-400);">/login</span></div>
+    </div>
+
+    <div class="login">
+      <div class="login-card">
+        <svg class="login-cube" viewBox="0 0 32 32" fill="none">
+          <path d="M8 12 L16 8 L16 16 L8 20 Z" fill="#2F6BFF"/>
+          <path d="M16 8 L24 12 L24 20 L16 16 Z" fill="#1FB8C7"/>
+          <path d="M8 20 L16 16 L24 20 L16 24 Z" fill="#34C28A"/>
+          <path d="M12 14 L20 10 L20 18 L12 22 Z" fill="#F4B740" opacity="0.85"/>
+        </svg>
+        <div class="login-wordmark">PlayAd Studios</div>
+
+        <h2 class="login-h2">Welcome back, Sarah</h2>
+        <p class="login-sub">Sign in to continue building your playable ads.</p>
+
+        <div class="field">
+          <label class="field-label">Email</label>
+          <div class="field-input-wrap">
+            <div class="field-input has-icon">sarah@masonbricklayers.com.au</div>
+            <button class="field-icon-btn" aria-label="Edit">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Password</label>
+          <div class="field-input-wrap">
+            <div class="field-input has-icon password-input">••••••••••••</div>
+            <button class="field-icon-btn" aria-label="Show password">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="row-between">
+          <div class="checkbox-row">
+            <div class="cbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <label>Keep me signed in</label>
+          </div>
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button class="login-cta">Sign in</button>
+
+        <div class="login-foot">
+          Don't have an account? <a href="#">Start free trial</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="caption"><strong>What the audience sees:</strong> a familiar SaaS login. Pre-filled credentials remove all typing risk — one click and Sarah is in.</p>
+
+  <!-- ═══════════════════════ DEMO INTEGRATION ═══════════════════════ -->
+  <div class="section" style="margin-top: 56px;">
+    <h2>Demo flow integration</h2>
+    <p>The auth flow adds <strong>~7 seconds</strong> to the demo. Total runtime moves from 85s to 92s — still inside the 60–90s envelope only if you trim 2s elsewhere. Easiest place: drop the second "Watch the phone" line in Scene 2.</p>
+
+    <h3>Updated opening — replace current 0:00–0:10</h3>
+    <table>
+      <thead>
+        <tr><th style="width: 70px;">Time</th><th style="width: 220px;">Action</th><th>Voiceover</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0:00</td>
+          <td>Welcome screen visible. Eye contact with audience.</td>
+          <td><em>"Meet Sarah. She runs Mason and Co. Bricklayers in Sydney's Sutherland Shire. She's never made a playable ad in her life."</em></td>
+        </tr>
+        <tr>
+          <td>0:05</td>
+          <td>Click "Let's create" — navigate to login.</td>
+          <td><em>"In the next ninety seconds, she's going to build one."</em></td>
+        </tr>
+        <tr>
+          <td>0:07</td>
+          <td>Login screen loads. Credentials pre-filled.</td>
+          <td>(silent — give the audience a beat to register the screen)</td>
+        </tr>
+        <tr>
+          <td>0:09</td>
+          <td>Click "Sign in" — navigate to templates.</td>
+          <td><em>"She signs in."</em></td>
+        </tr>
+        <tr>
+          <td>0:11</td>
+          <td>Templates page loads.</td>
+          <td><em>"She picks a template. Stack. Built for trades."</em></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Now scene timing becomes:</p>
+    <ul>
+      <li><span class="annot annot-info">0:00 – 0:11</span> Welcome → Login → Templates (11s)</li>
+      <li><span class="annot annot-info">0:11 – 0:26</span> Brand kit (15s)</li>
+      <li><span class="annot annot-info">0:26 – 0:51</span> Builder + Agent (25s)</li>
+      <li><span class="annot annot-info">0:51 – 1:06</span> Publish (15s)</li>
+      <li><span class="annot annot-info">1:06 – 1:32</span> Analytics (26s)</li>
+    </ul>
+
+    <h3>Why this earns its 7 seconds</h3>
+    <p>Three reasons it's worth including:</p>
+    <ul>
+      <li><strong>Proves it's a product, not a slide.</strong> The first time an audience sees "/welcome" in the URL bar, they stop wondering if the demo is real.</li>
+      <li><strong>Lets the presenter breathe.</strong> Two near-silent screens at the start give you 7 seconds to settle into the laptop before the heavy Scene 3 stuff hits.</li>
+      <li><strong>Removes the risk of typing.</strong> No live typing in the demo — credentials pre-fill, every text input is one click.</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════ CLAUDE CODE IMPLEMENTATION ═══════════════════════ -->
+  <div class="section">
+    <h2>Implementation notes for Claude Code</h2>
+
+    <h3>New routes</h3>
+    <p>Add to <code>src/App.jsx</code>:</p>
+    <pre><code>&lt;<span class="kw">Route</span> path=<span class="str">"/"</span> element={&lt;<span class="kw">Navigate</span> to=<span class="str">"/welcome"</span> /&gt;} /&gt;
+&lt;<span class="kw">Route</span> path=<span class="str">"/welcome"</span> element={&lt;<span class="kw">Welcome</span> /&gt;} /&gt;     <span class="com">/* NEW — no AppShell */</span>
+&lt;<span class="kw">Route</span> path=<span class="str">"/login"</span> element={&lt;<span class="kw">Login</span> /&gt;} /&gt;          <span class="com">/* NEW — no AppShell */</span>
+&lt;<span class="kw">Route</span> element={&lt;<span class="kw">AppShell</span> /&gt;}&gt;
+  &lt;<span class="kw">Route</span> path=<span class="str">"/templates"</span> element={&lt;<span class="kw">TemplateGallery</span> /&gt;} /&gt;
+  <span class="com">/* ... existing routes ... */</span>
+&lt;/<span class="kw">Route</span>&gt;</code></pre>
+    <p>Welcome and Login do <strong>not</strong> sit inside <code>AppShell</code> — they're full-bleed, no sidebar, no topbar. The shell only wraps authenticated routes.</p>
+
+    <h3>New files</h3>
+    <table>
+      <thead><tr><th style="width: 320px;">File</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>src/screens/Welcome.jsx</code></td><td>Full-bleed splash with logo, headline, sub, "Let's create" CTA → navigate('/login').</td></tr>
+        <tr><td><code>src/screens/Login.jsx</code></td><td>Centered card with pre-filled email + password, "Sign in" → navigate('/templates').</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Pre-filled credentials (hardcoded)</h3>
+    <pre><code><span class="com">// Login.jsx</span>
+<span class="kw">const</span> [email] = <span class="kw">useState</span>(<span class="str">'sarah@masonbricklayers.com.au'</span>);
+<span class="kw">const</span> [password] = <span class="kw">useState</span>(<span class="str">'••••••••••••'</span>);  <span class="com">// already obfuscated</span></code></pre>
+    <p>The fields render as readonly-styled but the user can still tab into them if they want. <strong>No real auth check.</strong> The "Sign in" button unconditionally <code>navigate('/templates')</code>. There is no password validation, no API call, no actual auth. This is theatre, not security.</p>
+
+    <h3>State additions</h3>
+    <p>None. The auth flow is stateless — both screens hold only local <code>useState</code> for the form fields. We don't even track "isLoggedIn" because every other route is reachable directly anyway.</p>
+    <p>If you want a tiny bit of personalization downstream (e.g., the top bar showing "Sarah Mason" after login), use the existing <code>brand.name</code> field — it's already "Mason &amp; Co. Bricklayers" by default in <code>DemoContext</code>.</p>
+
+    <h3>Transitions</h3>
+    <ul>
+      <li><strong>Welcome → Login:</strong> 280ms cross-fade. Framer Motion <code>&lt;AnimatePresence&gt;</code> on the route root.</li>
+      <li><strong>Login → Templates:</strong> 320ms cross-fade with a slight scale-up (0.98 → 1) on the templates container to feel like "entering the app".</li>
+      <li>Both transitions honour <code>prefers-reduced-motion</code> — instant cut if set.</li>
+    </ul>
+
+    <h3>Welcome screen layout rules</h3>
+    <ul>
+      <li>Cube logo at <strong>92px</strong>, vertically centred</li>
+      <li>Wordmark <strong>20px</strong> Inter weight 500, 36px below the cube</li>
+      <li>H1 at <strong>56px</strong> Display weight 600, negative tracking −0.03em</li>
+      <li>Sub at <strong>19px</strong> Inter weight 400, max-width 540px</li>
+      <li>CTA button at <strong>50px height</strong>, 28px horizontal padding, Cobalt fill, soft shadow</li>
+      <li>Background: radial gradient ellipse from top (Cobalt 10%) + another from bottom (Teal 7%) over cream-100</li>
+      <li>Decorative sparkles in brand hues at 50% opacity, four corners — purely vibe, not interactive</li>
+    </ul>
+
+    <h3>Login screen layout rules</h3>
+    <ul>
+      <li>Card max-width <strong>440px</strong>, padding 40px</li>
+      <li>Card background cream-50, border 1px cream-300, border-radius 14px, shadow-xl</li>
+      <li>Cube logo at <strong>44px</strong>, centred</li>
+      <li>H2 at <strong>26px</strong> weight 600</li>
+      <li>Inputs at <strong>42px height</strong>, 14px font</li>
+      <li>Password field uses JetBrains Mono so the dots align like a real password</li>
+      <li>Eye icon (Lucide <code>Eye</code>) inside the password field as a show/hide button — non-functional, just for realism</li>
+      <li>"Keep me signed in" checkbox pre-checked, Cobalt fill</li>
+      <li>Sign in button full-width, 44px height, Cobalt</li>
+      <li>Footer divider with "Start free trial" link in Cobalt — sells the freemium pricing model in passing</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════ EDGE CASES ═══════════════════════ -->
+  <div class="section">
+    <h2>Edge cases &amp; safety</h2>
+    <ul>
+      <li><strong>Direct URL access:</strong> if someone navigates to <code>/templates</code> without coming through auth, they still see Templates. No redirect. <strong>This is deliberate</strong> — the demo must support jumping to any scene if the presenter needs to skip ahead.</li>
+      <li><strong>Refresh on Welcome or Login:</strong> the page just reloads. No state to preserve.</li>
+      <li><strong>Refresh on Templates or later:</strong> sessionStorage rehydrates the demo state. The user doesn't bounce back to login.</li>
+      <li><strong>What if I press Sign in without modifying anything?</strong> Same as expected — navigates to templates. The credentials are decorative.</li>
+      <li><strong>What if someone tries to actually log in?</strong> They can't. There's no backend. The button is wired to <code>navigate('/templates')</code>, nothing more.</li>
+    </ul>
+
+    <p style="margin-top: 16px;"><span class="annot annot-mint">Demo-safe</span> <span class="annot annot-info">Zero new dependencies</span> <span class="annot annot-amber">~7s runtime added</span></p>
+  </div>
+
+  <!-- Footer -->
+  <p style="text-align: center; color: var(--ink-500); font-size: 13px; margin-top: 48px;">PlayAd Studios · INFS2030 Digital Business · Group 12 · Semester 1 2026</p>
+
+</div>
+</body>
+</html>

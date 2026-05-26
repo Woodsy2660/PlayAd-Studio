@@ -1,79 +1,133 @@
-# STATE.md — State Management & Context
+# STATE.md — Demo State Architecture
 
-## Architecture
+One context, one reducer, one provider. All state lives in `src/context/DemoContext.jsx`.
 
-The app uses a single React Context (`ProjectContext`) with a `useReducer` for state management. No external state library is needed.
+---
 
-The context wraps the entire app in `App.jsx` and provides both the state and dispatch function to all screens.
-
-## Initial State
+## Shape
 
 ```js
-export const initialState = {
-  // Screen 3: Business Info
-  businessName: "",
-  industry: "",
-  primaryColor: "#E8A838",
-  secondaryColor: "#2A7B88",
-  tagline: "",
-  logoFile: null,         // base64 string or null
+const initialState = {
+  // Scene 1 output
+  template: 'stack-bricks',   // 'stack-bricks' | 'stack-bakery' | 'stack-burger' | ...
+  vertical: 'trades',          // 'trades' | 'hospitality' | 'retail' | 'fitness'
 
-  // Screen 4: Marketing Info
-  campaignGoal: "",
-  targetAudience: "",
-  monthlyBudget: "",
-  currentChannels: [],    // string[]
+  // Scene 2 output
+  brand: {
+    name: 'Mason & Co. Bricklayers',
+    logoUrl: '/assets/mason-logo.svg',
+    primaryColor: '#FF6B1A',
+    secondaryColor: '#0D1B3D',
+  },
 
-  // Screen 5: Operations
-  gameType: "",
-  rewardType: "",
-  deployChannels: [],     // string[]
+  // Scene 3 output
+  creative: {
+    headline: 'Mason & Co. Bricklayers',
+    ctaText: '',                  // empty by default; user types "Get 3 free quotes"
+    difficulty: 'medium',         // 'easy' | 'medium' | 'hard'
+  },
+
+  // Scene 4 output
+  distribution: {
+    networks: {
+      meta: true,                 // pre-toggled on for the demo
+      google: false,              // user toggles on during the demo
+      tiktok: false,
+      unity: false,
+    },
+    dailyBudget: 50,
+    durationDays: 14,
+    publishedAt: null,            // timestamp set on Publish; drives "Live for X minutes"
+  },
+
+  // UI-only
+  ui: {
+    publishModalOpen: false,
+    toastVisible: false,
+  },
+
+  // Scene 3 — Builder Agent (scripted, no API)
+  agent: {
+    messages: [],            // Array<{ id, role: 'user'|'agent', text, complete }>
+    isStreaming: false,      // true while a response is revealing word-by-word
+  },
 };
 ```
 
-Note: Default colors match the PlayAd Studio brand palette. Users can override during onboarding.
+The defaults are deliberately pre-filled with Mason & Co. data, so any route is presentation-ready cold. If the presenter jumps directly to `/analytics`, the dashboard still renders with the Mason narrative intact.
 
-## Action Types & Reducer
+---
+
+## Reducer actions
 
 ```js
-export const actions = {
-  SET_BUSINESS_INFO: "SET_BUSINESS_INFO",
-  SET_MARKETING_INFO: "SET_MARKETING_INFO",
-  SET_OPERATIONS_INFO: "SET_OPERATIONS_INFO",
-  RESET: "RESET",
-};
-
-export function projectReducer(state, action) {
+function reducer(state, action) {
   switch (action.type) {
-    case actions.SET_BUSINESS_INFO:
+    case 'SELECT_TEMPLATE':
+      return { ...state, template: action.template, vertical: action.vertical };
+
+    case 'UPDATE_BRAND':
+      return { ...state, brand: { ...state.brand, [action.field]: action.value } };
+
+    case 'UPDATE_CREATIVE':
+      return { ...state, creative: { ...state.creative, [action.field]: action.value } };
+
+    case 'TOGGLE_NETWORK':
       return {
         ...state,
-        businessName: action.payload.businessName,
-        industry: action.payload.industry,
-        primaryColor: action.payload.primaryColor,
-        secondaryColor: action.payload.secondaryColor,
-        tagline: action.payload.tagline,
-        logoFile: action.payload.logoFile,
+        distribution: {
+          ...state.distribution,
+          networks: {
+            ...state.distribution.networks,
+            [action.network]: !state.distribution.networks[action.network],
+          },
+        },
       };
 
-    case actions.SET_MARKETING_INFO:
+    case 'OPEN_PUBLISH_MODAL':
+      return { ...state, ui: { ...state.ui, publishModalOpen: true } };
+
+    case 'CLOSE_PUBLISH_MODAL':
+      return { ...state, ui: { ...state.ui, publishModalOpen: false } };
+
+    case 'PUBLISH':
       return {
         ...state,
-        campaignGoal: action.payload.campaignGoal,
-        targetAudience: action.payload.targetAudience,
-        monthlyBudget: action.payload.monthlyBudget,
-        currentChannels: action.payload.currentChannels,
+        distribution: { ...state.distribution, publishedAt: Date.now() },
+        ui: { ...state.ui, publishModalOpen: false, toastVisible: true },
       };
 
-    case actions.SET_OPERATIONS_INFO:
+    case 'DISMISS_TOAST':
+      return { ...state, ui: { ...state.ui, toastVisible: false } };
+
+    // Builder Agent — ids are minted by the caller so it can target the
+    // follow-up AGENT_STREAM_UPDATE at the agent message it just created.
+    case 'AGENT_SUBMIT': {
+      const userMsg = { id: action.userId, role: 'user', text: action.text, complete: true };
+      const agentMsg = { id: action.agentId, role: 'agent', text: '', complete: false };
       return {
         ...state,
-        gameType: action.payload.gameType,
-        rewardType: action.payload.rewardType,
-        deployChannels: action.payload.deployChannels,
+        agent: {
+          ...state.agent,
+          messages: [...state.agent.messages, userMsg, agentMsg],
+          isStreaming: true,
+        },
+      };
+    }
+
+    case 'AGENT_STREAM_UPDATE':
+      return {
+        ...state,
+        agent: {
+          ...state.agent,
+          messages: state.agent.messages.map((m) =>
+            m.id === action.id ? { ...m, text: action.text, complete: action.complete } : m,
+          ),
+          isStreaming: !action.complete,
+        },
       };
 
-    case actions.RESET:
+    case 'RESET':
       return initialState;
 
     default:
@@ -82,161 +136,111 @@ export function projectReducer(state, action) {
 }
 ```
 
-## Context Provider
+Ten action types total. The agent's *content* changes (CTA copy, colour, difficulty)
+reuse `UPDATE_CREATIVE` / `UPDATE_BRAND` — no per-mutation action types. If you need
+an eleventh, ask before adding it.
 
-**File:** `src/context/ProjectContext.jsx`
+---
 
-```jsx
-import { createContext, useContext, useReducer } from "react";
-import { initialState, projectReducer } from "./projectReducer";
-
-const ProjectContext = createContext(null);
-
-export function ProjectProvider({ children }) {
-  const [state, dispatch] = useReducer(projectReducer, initialState);
-
-  return (
-    <ProjectContext.Provider value={{ state, dispatch }}>
-      {children}
-    </ProjectContext.Provider>
-  );
-}
-
-export function useProject() {
-  const context = useContext(ProjectContext);
-  if (!context) {
-    throw new Error("useProject must be used within ProjectProvider");
-  }
-  return context;
-}
-```
-
-## Usage in App.jsx
+## Provider + hook
 
 ```jsx
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { ProjectProvider } from "./context/ProjectContext";
-import Landing from "./screens/Landing";
-import Welcome from "./screens/Welcome";
-import BusinessInfo from "./screens/BusinessInfo";
-import MarketingInfo from "./screens/MarketingInfo";
-import Operations from "./screens/Operations";
-import Editor from "./screens/Editor";
-import ProtectedRoute from "./components/layout/ProtectedRoute";
+// src/context/DemoContext.jsx
+import { createContext, useContext, useReducer, useEffect } from 'react';
 
-export default function App() {
-  return (
-    <ProjectProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/onboarding/welcome" element={<Welcome />} />
-          <Route path="/onboarding/business" element={<BusinessInfo />} />
-          <Route path="/onboarding/marketing" element={<MarketingInfo />} />
-          <Route path="/onboarding/operations" element={<Operations />} />
-          <Route
-            path="/editor"
-            element={
-              <ProtectedRoute>
-                <Editor />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
-      </BrowserRouter>
-    </ProjectProvider>
-  );
-}
-```
+const DemoContext = createContext(null);
+const STORAGE_KEY = 'playad-demo-state';
 
-## ProtectedRoute Component
-
-**File:** `src/components/layout/ProtectedRoute.jsx`
-
-```jsx
-import { Navigate } from "react-router-dom";
-import { useProject } from "../../context/ProjectContext";
-
-export default function ProtectedRoute({ children }) {
-  const { state } = useProject();
-
-  // If onboarding hasn't been completed, redirect
-  if (!state.businessName || !state.gameType) {
-    return <Navigate to="/onboarding/business" replace />;
-  }
-
-  return children;
-}
-```
-
-## Usage in Screens
-
-### Writing to context (onboarding screens)
-
-```jsx
-import { useProject } from "../context/ProjectContext";
-import { actions } from "../context/projectReducer";
-import { useNavigate } from "react-router-dom";
-
-function BusinessInfo() {
-  const { state, dispatch } = useProject();
-  const navigate = useNavigate();
-
-  const [form, setForm] = useState({
-    businessName: state.businessName || "",
-    industry: state.industry || "",
-    // ... other fields initialized from state
+export function DemoProvider({ children }) {
+  const [state, dispatch] = useReducer(reducer, initialState, (init) => {
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : init;
+    } catch {
+      return init;
+    }
   });
 
-  const handleNext = () => {
-    // Validate
-    if (!form.businessName || !form.industry) return;
+  useEffect(() => {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }, [state]);
 
-    // Save to context
-    dispatch({
-      type: actions.SET_BUSINESS_INFO,
-      payload: form,
-    });
+  return (
+    <DemoContext.Provider value={{ state, dispatch }}>
+      {children}
+    </DemoContext.Provider>
+  );
+}
 
-    // Navigate forward
-    navigate("/onboarding/marketing");
-  };
-
-  // ... render form
+export function useDemo() {
+  const ctx = useContext(DemoContext);
+  if (!ctx) throw new Error('useDemo must be used inside <DemoProvider>');
+  return ctx;
 }
 ```
 
-### Reading from context (editor)
+**Persistence:** `sessionStorage`, not `localStorage`. Page refresh during the presentation keeps state. Closing the browser tab clears it — the next demo starts clean.
 
-```jsx
-import { useProject } from "../context/ProjectContext";
-import { useChat } from "../hooks/useChat";
+**Why not localStorage:** because the presenter may want to start fresh for the second take, and they shouldn't have to remember to clear browser storage between runs.
 
-function Editor() {
-  const { state } = useProject();
-  const { messages, isLoading, sendMessage, addGreeting, clearChat } = useChat(state);
+---
 
-  // state.businessName, state.primaryColor, etc. are available
-  // for rendering the preview and building the system prompt
-}
+## Read/write map
+
+| Scene | Reads | Writes |
+|-------|-------|--------|
+| 1 — Templates | `template` (for selected state) | `SELECT_TEMPLATE` |
+| 2 — Brand | `brand.*` (form fields), `template` (breadcrumb), Phone needs `brand`, `creative`, `template` | `UPDATE_BRAND` per field |
+| 3 — Builder | `brand`, `creative`, `template`, `agent.messages`, `agent.isStreaming` | `UPDATE_CREATIVE` per field, `OPEN_PUBLISH_MODAL`, `AGENT_SUBMIT`, `AGENT_STREAM_UPDATE` (+ the agent's scripted `UPDATE_CREATIVE`/`UPDATE_BRAND` mutations) |
+| 4 — Publish modal | `distribution`, `creative.headline` (for "Publish to N networks" count) | `TOGGLE_NETWORK`, `PUBLISH`, `CLOSE_PUBLISH_MODAL` |
+| 5 — Analytics | `brand.name`, `creative`, `distribution`, `distribution.publishedAt` | `DISMISS_TOAST` |
+
+No scene reads or writes outside its row. If a component needs data that isn't here, it's the wrong component for the job.
+
+---
+
+## Selectors (lightweight, no library)
+
+Two cases worth pre-computing:
+
+```js
+// in src/context/DemoContext.jsx, exported separately
+export const selectEnabledNetworks = (state) =>
+  Object.entries(state.distribution.networks)
+    .filter(([, enabled]) => enabled)
+    .map(([name]) => name);
+
+export const selectMinutesLive = (state) => {
+  if (!state.distribution.publishedAt) return 0;
+  return Math.floor((Date.now() - state.distribution.publishedAt) / 60000);
+};
 ```
 
-## Data Flow Diagram
+Used by the PublishModal button label and the Analytics page header respectively.
 
-```
-Landing → Welcome → BusinessInfo ──dispatch──→ ProjectContext
-                     MarketingInfo ─dispatch──→ ProjectContext
-                     Operations ───dispatch──→ ProjectContext
-                                                    │
-                                                    ▼
-                                                 Editor
-                                                /   |   \
-                                    TemplatePanel  Preview  AgentPanel
-                                         │          │          │
-                                    reads context  reads    reads context
-                                    for defaults   context  → system prompt
-                                                   for      → API calls
-                                                   colors
+---
+
+## What NOT to put in state
+
+- **Form input draft values** — keep them local with `useState` inside the BrandKit and Builder components. Only commit to context on blur or after a 100ms debounce. Otherwise every keystroke causes the phone iframe to thrash.
+- **Animation state** — Framer Motion handles its own. Don't track "isAnimating" in context.
+- **Timer ticks for `selectMinutesLive`** — re-compute on render, not as state. The Analytics page can `useEffect` with a 30-second interval to force re-render if you want the "minutes live" counter to update.
+- **Hover states, focus rings, scroll positions** — all local.
+
+---
+
+## Debugging
+
+Stick this in a `useEffect` somewhere during development:
+
+```js
+useEffect(() => {
+  if (import.meta.env.DEV) {
+    window.__demo = state;
+  }
+}, [state]);
 ```
 
-All data flows in one direction. Onboarding writes, editor reads. No circular dependencies.
+Then you can inspect `window.__demo` from the browser console without React DevTools.
+
+Remove (or guard behind `import.meta.env.DEV` as above) before the final build.
